@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:webfeeds="http://webfeeds.org/rss/1.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Onda Brisa</title>
+    <description>Public posts from @ondabrisa@social.example.net</description>
+    <link>https://social.example.net/@ondabrisa</link>
+    <image>
+      <url>https://files.social.example.net/accounts/avatars/ondabrisa.png</url>
+      <title>Onda Brisa</title>
+      <link>https://social.example.net/@ondabrisa</link>
+    </image>
+    <lastBuildDate>Tue, 03 Feb 2026 21:15:04 +0000</lastBuildDate>
+    <webfeeds:icon>https://files.social.example.net/accounts/avatars/ondabrisa.png</webfeeds:icon>
+    <generator>Mastodon v4.3.0</generator>
+    <item>
+      <guid isPermaLink="true">https://social.example.net/@ondabrisa/113900000000000001</guid>
+      <link>https://social.example.net/@ondabrisa/113900000000000001</link>
+      <pubDate>Tue, 03 Feb 2026 21:15:04 +0000</pubDate>
+      <description>&lt;p&gt;¡Esta noche a las 22:00 en directo con &lt;span class="h-card"&gt;&lt;a href="https://social.example.net/@luna" class="u-url mention"&gt;@&lt;span&gt;luna&lt;/span&gt;&lt;/a&gt;&lt;/span&gt;! Música, charla y llamadas de oyentes &amp;amp; mucho más para acompañar la madrugada.&lt;/p&gt;&lt;p&gt;&lt;a href="https://social.example.net/tags/radio" class="mention hashtag" rel="tag"&gt;#&lt;span&gt;radio&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</description>
+      <media:content url="https://files.social.example.net/media/studio.jpg" type="image/jpeg" fileSize="12345" medium="image">
+        <media:rating scheme="urn:simple">nonadult</media:rating>
+        <media:description type="plain">The studio desk</media:description>
+      </media:content>
+      <category>radio</category>
+    </item>
+    <item>
+      <guid isPermaLink="true">https://social.example.net/@ondabrisa/113900000000000000</guid>
+      <link>https://social.example.net/@ondabrisa/113900000000000000</link>
+      <pubDate>Mon, 02 Feb 2026 08:00:00 +0000</pubDate>
+      <description>&lt;p&gt;Buenos días&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="el">
+  <title type="text">Νέα του Σταθμού Κυματάκι</title>
+  <subtitle>Station news &amp; schedule changes</subtitle>
+  <link rel="self" href="https://kymataki.example.org/atom.xml"/>
+  <link rel="alternate" type="text/html" href="https://kymataki.example.org/"/>
+  <id>urn:uuid:7f1e2a10-0000-4000-8000-000000000001</id>
+  <updated>2026-02-10T09:30:00+02:00</updated>
+  <logo>https://kymataki.example.org/logo.png</logo>
+  <author><name>Ρένα Ανεμώνη</name></author>
+  <entry>
+    <title type="html">New &lt;em&gt;evening&lt;/em&gt; show</title>
+    <link rel="alternate" href="https://kymataki.example.org/news/evening"/>
+    <link rel="enclosure" type="audio/mpeg" href="https://kymataki.example.org/promo.mp3"/>
+    <id>tag:kymataki.example.org,2026:news-2</id>
+    <published>2026-02-10T09:30:00+02:00</published>
+    <updated>2026-02-11T10:00:00Z</updated>
+    <author><name>Ρένα Ανεμώνη</name></author>
+    <summary type="html">&lt;p&gt;Starts &lt;b&gt;Monday&lt;/b&gt;.&lt;/p&gt;&lt;p&gt;Every weekday.&lt;/p&gt;</summary>
+    <content type="html">&lt;p&gt;Long content.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Frequency change</title>
+    <link href="https://kymataki.example.org/news/frequency"/>
+    <id>tag:kymataki.example.org,2026:news-1</id>
+    <updated>2026-01-20T12:00:00.250Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>We move to <b>101.7</b>.</p><p>Retune your radio.</p></div></content>
+  </entry>
+</feed>

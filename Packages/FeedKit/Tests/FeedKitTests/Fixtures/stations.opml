@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Fictional Radio</title></head>
+  <body>
+    <outline text="Greece">
+      <outline text="Ράδιο Κυματάκι" type="audio" URL="http://stream.example.net/kymataki" htmlUrl="https://kymataki.example.org/"/>
+      <outline text="Podcasts">
+        <outline text="Harbour Lights Radio" type="rss" xmlUrl="https://radio.example.com/feed.xml"/>
+      </outline>
+    </outline>
+    <outline type="link" title="Radio Señal Austral &amp; Amigos" url="https://stream.example.org/austral.mp3"/>
+    <outline text="Folder only"/>
+  </body>
+</opml>

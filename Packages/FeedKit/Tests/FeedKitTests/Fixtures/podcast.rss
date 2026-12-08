@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:media="http://search.yahoo.com/mrss/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Harbour Lights Radio</title>
+    <link>https://radio.example.com/</link>
+    <atom:link href="https://radio.example.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description><![CDATA[<p>Late-night music &amp; talk from a fictional harbour.</p><p>Second paragraph.</p>]]></description>
+    <language>en-gb</language>
+    <image><url>https://radio.example.com/small.png</url><title>Harbour Lights Radio</title><link>https://radio.example.com/</link></image>
+    <itunes:image href="https://radio.example.com/cover.jpg"/>
+    <itunes:author>Harbour Lights Collective</itunes:author>
+    <podcast:person role="Host" img="https://radio.example.com/ada.jpg" href="https://radio.example.com/ada">Ada Quillfeather</podcast:person>
+    <podcast:person group="Writing" role="Editor">Bram Tollins</podcast:person>
+
+    <podcast:liveItem status="live" start="2026-03-29T20:00:00.000+03:00" end="2026-03-29T22:00:00.000+03:00">
+      <title>Sunday Night Live</title>
+      <guid isPermaLink="false">live-2026-03-29</guid>
+      <description>Live from the pier.</description>
+      <enclosure url="https://stream.example.com/live.mp3" type="audio/mpeg" length="0"/>
+      <podcast:contentLink href="https://radio.example.com/live">Watch on the website</podcast:contentLink>
+      <podcast:person role="host">Ada Quillfeather</podcast:person>
+      <podcast:chapters url="https://radio.example.com/live-chapters.json" type="application/json+chapters"/>
+    </podcast:liveItem>
+    <podcast:liveItem status="pending" start="2026-04-05T20:00:00+03:00" end="2026-04-05T21:30:00+03:00">
+      <title>Next Week Live</title>
+      <podcast:alternateEnclosure type="audio/aac" default="true">
+        <podcast:source uri="https://stream.example.com/next.aac"/>
+      </podcast:alternateEnclosure>
+      <podcast:person role="host">Bram Tollins</podcast:person>
+    </podcast:liveItem>
+    <podcast:liveItem status="ended" start="2026-03-22T20:00:00Z" end="2026-03-22T22:00:00Z">
+      <title>Last Week Live</title>
+      <guid>live-2026-03-22</guid>
+      <enclosure url="https://stream.example.com/archive.mp3" type="audio/mpeg" length="0"/>
+    </podcast:liveItem>
+
+    <item>
+      <title>Episode 2: The Lighthouse Keeper</title>
+      <guid isPermaLink="false">ep-2</guid>
+      <link>https://radio.example.com/ep2</link>
+      <pubDate>Mon, 05 Jan 2026 08:00:00 +0000</pubDate>
+      <description>Short teaser &amp; more.</description>
+      <content:encoded><![CDATA[<p>Full notes with <b>bold</b> &amp; <a href="https://radio.example.com">a link</a>.</p><ul><li>One</li><li>Two</li></ul>]]></content:encoded>
+      <itunes:author>Ada Quillfeather</itunes:author>
+      <itunes:image href="https://radio.example.com/ep2.jpg"/>
+      <media:thumbnail url="https://radio.example.com/ep2-thumb.jpg"/>
+      <enclosure url="https://cdn.example.com/ep2.mp3" length="1234" type="audio/mpeg"/>
+      <podcast:chapters url="https://radio.example.com/ep2-chapters.json" type="application/json+chapters"/>
+      <podcast:transcript url="https://radio.example.com/ep2.json" type="application/json"/>
+      <podcast:transcript url="https://radio.example.com/ep2.vtt" type="text/vtt"/>
+      <podcast:person role="guest" href="https://guest.example.org">Corin Vale</podcast:person>
+      <podcast:person>Ada Quillfeather</podcast:person>
+    </item>
+    <item>
+      <title>Episode 1: Fog Signals</title>
+      <link>https://radio.example.com/ep1</link>
+      <pubDate>Thu, 1 Jan 2026 18:30 GMT</pubDate>
+      <author>studio@radio.example.com (Bram Tollins)</author>
+      <media:content url="https://radio.example.com/ep1.png" medium="image"/>
+      <enclosure url="https://cdn.example.com/ep1.mp3" length="99" type="audio/mpeg"/>
+      <podcast:transcript url="https://radio.example.com/ep1.srt" type="application/srt"/>
+    </item>
+  </channel>
+</rss>

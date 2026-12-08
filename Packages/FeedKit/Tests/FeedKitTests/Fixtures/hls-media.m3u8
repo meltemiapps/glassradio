@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:10
+#EXT-X-MEDIA-SEQUENCE:2680
+#EXTINF:10.0,
+https://hls.example.com/segment2680.aac
+#EXTINF:10.0,
+https://hls.example.com/segment2681.aac

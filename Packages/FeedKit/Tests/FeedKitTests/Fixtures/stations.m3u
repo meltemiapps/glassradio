@@ -1,0 +1,9 @@
+#EXTM3U
+#PLAYLIST:Fictional Favourites
+#EXTINF:-1 tvg-logo="https://austral.example.org/icon.png" group-title="News;Talk",Radio Señal Austral, "La Noche"
+https://stream.example.org/austral.mp3
+#EXTINF:-1,Ράδιο Κυματάκι
+#EXTVLCOPT:network-caching=1000
+http://stream.example.net/kymataki
+https://hls.example.com/station/playlist.m3u8
+not a url

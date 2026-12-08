@@ -1,0 +1,30 @@
+[
+  {
+    "changeuuid": "00000000-0000-4000-8000-000000000001",
+    "stationuuid": "11111111-2222-4333-8444-555555555555",
+    "name": "Radio Señal Austral",
+    "url": "http://stream.example.org/austral",
+    "url_resolved": "https://stream.example.org/austral.mp3",
+    "homepage": "https://austral.example.org/",
+    "favicon": "https://austral.example.org/icon.png",
+    "tags": "news,talk, música",
+    "country": "Fictionland",
+    "countrycode": "mx",
+    "language": "spanish",
+    "votes": 12,
+    "codec": "MP3",
+    "bitrate": 128
+  },
+  {
+    "stationuuid": "66666666-7777-4888-8999-000000000000",
+    "name": "Ράδιο Κυματάκι",
+    "url": "https://stream.example.net/kymataki",
+    "url_resolved": "",
+    "homepage": "",
+    "favicon": "",
+    "tags": "",
+    "countrycode": "GR",
+    "language": "greek"
+  },
+  { "name": "Broken entry without a URL" }
+]

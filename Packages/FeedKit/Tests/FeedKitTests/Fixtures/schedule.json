@@ -1,0 +1,10 @@
+{
+  "timeZone": "Europe/Athens",
+  "shows": [
+    { "title": "Πρωινό Κύμα", "days": ["mon", "tue", "wed", "thu", "fri"], "start": "08:00", "end": "10:00",
+      "host": "Ρένα Ανεμώνη", "summary": "Ειδήσεις, καιρός & μουσική." },
+    { "title": "Night Owl", "days": ["Saturday"], "start": "23:00", "end": "02:00" },
+    { "title": "Weekend Brunch", "days": ["weekends"], "start": "11:00", "end": "13:30", "host": "Bram Tollins" },
+    { "title": "Mexico Relay", "days": ["sun"], "start": "09:00", "end": "10:00", "timeZone": "America/Mexico_City" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    { "startTime": 300, "title": "Weather & Sea", "img": "https://radio.example.com/sea.jpg" },
+    { "startTime": 0, "title": "Opening" },
+    { "startTime": 120.5, "title": "Artwork change", "toc": false, "img": "https://radio.example.com/art.jpg" },
+    { "startTime": 600, "endTime": 700, "title": "Interview", "url": "https://guest.example.org" }
+  ]
+}
