@@ -16,3 +16,27 @@ Newest last. Each entry: what, why.
 4. **Project generation:** XcodeGen (`project.yml`), as in Akroasi. The `.xcodeproj` is generated and git-ignored.
 5. **Simulators:** none existed on this Mac. Created one iPhone 17 Pro and one iPad Pro 13-inch (M5) on iOS 27.2 (the newest
    runtime), because the brief asks for them. They are reused for every run and shut down afterwards.
+6. **Near Me without sending coordinates anywhere.** MapKit's reverse geocoder sends coordinates to Apple, and Radio Browser's
+   geo search would send them to the directory. Instead the app bundles a GeoNames city list (cities over 20,000 people,
+   27,602 places, 1 MB, CC BY 4.0, credited in About) and finds the nearest town on device. Location is requested only when
+   the listener taps Near Me, at reduced accuracy (`NSLocationDefaultAccuracyReduced`), once, and not stored. The directory
+   receives the town, region and country names only.
+7. **Live transcription is off.** SpeechAnalyzer on a live stream would need the audio tap path to run continuously, which
+   costs battery and is hard to test with real stations. The code path is behind `FeatureFlags.liveTranscription = false`;
+   publisher transcripts (Podcasting 2.0 `podcast:transcript`) are fully supported for recorded shows.
+8. **Layout: tabs on iPhone, two-column split on iPad and Mac.** Discover, Favourites, Schedule and Search are tabs on iPhone
+   (search as the system search tab, the mini player as the tab bar accessory). iPad and Mac use a sidebar with the same
+   sections plus Browse shortcuts and categories, and a glass playback bar along the bottom. A three-column split was tried in
+   design and rejected: a station list rarely needs a third column, and the station page reads better wide.
+9. **Now Playing opens with a zoom transition** from the mini player (`matchedTransitionSource` + `.navigationTransition(.zoom)`)
+   on iPhone; on iPad and Mac it is a sheet from the playback bar.
+10. **Wake alarms.** iPhone and iPad use AlarmKit (rings in Silent mode and Focus, with Stop and Play buttons; Play runs an App
+    Intent that opens the app and plays the station). If AlarmKit permission is refused, and on the Mac, a time-sensitive
+    notification with a Play button is used instead. The iOS 26.0 form of the alert API is used so 26.0 devices work.
+11. **Mini player on iOS 26.0.** `tabViewBottomAccessory(isEnabled:)` needs 26.1; on 26.0 the accessory is always present.
+12. **Strings.** One String Catalog per target (`Localizable`, `AppShortcuts`, `InfoPlist`), generated from the compiler's
+    extracted strings by `scripts/sync_strings.py` so the catalog can't miss a key; a unit test fails the build if any key lacks
+    an `el` or `es-MX` translation.
+13. **Debug-only sample directory.** `-GRSampleData` swaps the network for 18 fictional stations and a bundled tone, so UI
+    tests, screenshots and App Review demos never depend on third-party streams. It is compiled out of Release builds
+    (`#if DEBUG`), and the tone is excluded from Release by `EXCLUDED_SOURCE_FILE_NAMES`.

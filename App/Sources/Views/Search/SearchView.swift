@@ -7,13 +7,17 @@ import RadioBrowserKit
 struct SearchView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
-    @State private var text = ""
+    /// False on iPhone, where the tab view owns the search field (iOS 26 search tab).
+    var ownsSearchField = true
     @State private var results = UniversalResults()
     @State private var searching = false
     @State private var searchedFor = ""
     @State private var isPresented = false
 
+    private var text: String { model.searchText }
+
     var body: some View {
+        @Bindable var model = model
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 10) {
                 content
@@ -25,23 +29,22 @@ struct SearchView: View {
         }
         .skinBackdrop()
         .navigationTitle(Text("Search"))
-        .searchable(text: $text, isPresented: $isPresented, prompt: Text("Stations, places, languages, genres"))
-        .searchToolbarBehavior(.automatic)
+        .modifier(SearchFieldIfOwned(owns: ownsSearchField, text: $model.searchText, isPresented: $isPresented))
         .task(id: text) { await search() }
         .onAppear { consumeRequest() }
-        .onChange(of: model.searchRequest) { _, _ in consumeRequest() }
+        .onChange(of: model.searchRequest, initial: true) { _, _ in consumeRequest() }
     }
 
     @ViewBuilder private var content: some View {
         let query = text.trimmingCharacters(in: .whitespaces)
         if query.count < 2 {
-            SearchSuggestions(text: $text)
+            SearchSuggestions(text: Binding(get: { model.searchText }, set: { model.searchText = $0 }))
         } else if searching && searchedFor != query {
             SkeletonRows(count: 5)
         } else if results.isEmpty {
             StateMessage(symbol: "magnifyingglass", title: Text("No results for “\(query)”"),
                          message: Text("Check the spelling, or try a city, a language or a genre."),
-                         actionTitle: Text("Clear search")) { text = "" }
+                         actionTitle: Text("Clear search")) { model.searchText = "" }
         } else {
             if results.isFromCache { OfflineBanner() }
             if !results.countries.isEmpty {
@@ -126,8 +129,23 @@ struct SearchView: View {
     private func consumeRequest() {
         guard let request = model.searchRequest else { return }
         model.searchRequest = nil
-        if !request.isEmpty { text = request }
+        if !request.isEmpty { model.searchText = request }
         isPresented = true
+    }
+}
+
+private struct SearchFieldIfOwned: ViewModifier {
+    let owns: Bool
+    @Binding var text: String
+    @Binding var isPresented: Bool
+    func body(content: Content) -> some View {
+        if owns {
+            content
+                .searchable(text: $text, isPresented: $isPresented, prompt: Text("Stations, places, languages, genres"))
+                .searchToolbarBehavior(.automatic)
+        } else {
+            content
+        }
     }
 }
 

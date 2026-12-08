@@ -289,6 +289,7 @@ enum OPMLStations {
             entries.append(PlaylistEntry(
                 name: text.isEmpty ? PlaylistCodec.fallbackName(url) : PlaylistCodec.oneLine(text), streamURL: url,
                 homepage: URLString.url(attrs["htmlurl"]), faviconURL: URLString.url(attrs["image"] ?? attrs["icon"]),
+                stationUUID: attrs["stationuuid"].flatMap { $0.isEmpty ? nil : $0 },
                 tags: tags.isEmpty ? folderTags : tags))
         }
 
@@ -325,6 +326,7 @@ enum OPMLStations {
             if let h = e.homepage { line += " htmlUrl=\"\(escape(h.absoluteString))\"" }
             if let f = e.faviconURL { line += " image=\"\(escape(f.absoluteString))\"" }
             if !e.tags.isEmpty { line += " category=\"\(escape(e.tags.joined(separator: ",")))\"" }
+            if let id = e.stationUUID { line += " stationuuid=\"\(escape(id))\"" }
             xml += line + "/>\n"
         }
         xml += "  </body>\n</opml>\n"

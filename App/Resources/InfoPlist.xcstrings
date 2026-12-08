@@ -1,0 +1,121 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "CFBundleName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio"
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NSAlarmKitUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio wakes you with an alarm and then plays the station you chose."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Glass Radio σάς ξυπνά με ξυπνητήρι και μετά παίζει τον σταθμό που επιλέξατε."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio te despierta con una alarma y luego reproduce la estación que elegiste."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio adds the shows you choose to your calendar. It cannot read your calendar."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Glass Radio προσθέτει στο ημερολόγιό σας τις εκπομπές που επιλέγετε. Δεν μπορεί να διαβάσει το ημερολόγιό σας."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio agrega a tu calendario los programas que elijas. No puede leer tu calendario."
+          }
+        }
+      },
+      "extractionState": "manual"
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio uses your approximate location once, on this device, to find stations near you. It never leaves your device."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Glass Radio χρησιμοποιεί την κατά προσέγγιση τοποθεσία σας μία φορά, σε αυτή τη συσκευή, για να βρει σταθμούς κοντά σας. Δεν φεύγει ποτέ από τη συσκευή σας."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio usa tu ubicación aproximada una vez, en este dispositivo, para encontrar estaciones cerca de ti. Nunca sale de tu dispositivo."
+          }
+        }
+      },
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

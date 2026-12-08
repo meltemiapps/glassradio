@@ -83,9 +83,11 @@ struct TabRoot: View {
                 SectionStack { ScheduleView() }
             }
             Tab(value: AppSection.search, role: .search) {
-                SectionStack { SearchView() }
+                SectionStack { SearchView(ownsSearchField: false) }
             }
         }
+        .searchable(text: $model.searchText, prompt: Text("Stations, places, languages, genres"))
+        .tabViewSearchActivation(.searchTabSelection)
         #if os(iOS)
         .tabBarMinimizeBehavior(.onScrollDown)
         #endif
@@ -178,7 +180,7 @@ struct SplitRoot: View {
                     }
                 }
         }
-        .onChange(of: model.section) { _, new in
+        .onChange(of: model.section, initial: true) { _, new in
             if selection != .section(new) { selection = .section(new) }
         }
         .onChange(of: selection) { _, new in
@@ -215,7 +217,7 @@ struct SectionStack<Content: View>: View {
             content
                 .navigationDestination(for: Route.self) { RouteView(route: $0) }
         }
-        .onChange(of: model.stationToOpen) { _, station in
+        .onChange(of: model.stationToOpen, initial: true) { _, station in
             guard let station else { return }
             path.append(Route.station(station))
             model.stationToOpen = nil

@@ -48,6 +48,8 @@ final class AppModel {
     var playFeedback = 0
     /// The recorded show playing, if any, with chapters and transcript.
     var currentShow: ShowContext?
+    /// The search field's text (shared so the iPhone tab bar's search field and the Search screen agree).
+    var searchText = ""
 
     #if os(iOS)
     private var liveActivity: LiveActivityController?
@@ -108,7 +110,30 @@ final class AppModel {
         reminders.onPlayRequest = { [weak self] id in self?.handle(.play(id)) }
         AppModelProvider.model = self
         WidgetBridge.update(model: self)
+        #if DEBUG
+        applyLaunchScene(UserDefaults.standard.string(forKey: "GRScene"))
+        #endif
     }
+
+    #if DEBUG
+    /// UI tests and screenshots: `-GRScene favourites|schedule|search|nowplaying|settings|station`. Opens a screen without
+    /// tapping, so the same script works in every language and on every device.
+    private func applyLaunchScene(_ scene: String?) {
+        guard let scene else { return }
+        if let section = AppSection(rawValue: scene) { self.section = section; return }
+        let first = library.favourites().first?.station
+        switch scene {
+        case "settings": showSettings = true
+        case "nowplaying":
+            if let first { play(first); showNowPlaying = true }
+        case "playing":
+            if let first { play(first) }
+        case "station":
+            if let first { stationToOpen = first }
+        default: break
+        }
+    }
+    #endif
 
     // MARK: Directory
 
