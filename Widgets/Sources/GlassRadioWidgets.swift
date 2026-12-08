@@ -220,3 +220,18 @@ struct NowPlayingLiveActivity: Widget {
 } timeline: {
     SnapshotEntry(date: Date(), snapshot: .sample)
 }
+
+#Preview("Small", as: .systemSmall) {
+    FavouritesWidget()
+} timeline: {
+    SnapshotEntry(date: Date(), snapshot: .sample)
+}
+
+#if os(iOS)
+#Preview("Live Activity", as: .content, using: RadioActivityAttributes(stationID: "preview", stationName: "Kyma 98.4",
+                                                                      subtitle: "Attica, Greece", color: 0xB03A6E)) {
+    NowPlayingLiveActivity()
+} contentStates: {
+    RadioActivityAttributes.ContentState(isPlaying: true, trackText: "Test Artist – Song 1", sleepEndsAt: nil)
+}
+#endif

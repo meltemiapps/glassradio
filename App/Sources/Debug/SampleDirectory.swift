@@ -109,8 +109,8 @@ nonisolated struct SampleDirectory: HTTPTransport {
 
     /// A few favourites, a category, a show and a person, for screenshots (`-GRSampleLibrary`).
     @MainActor
-    static func populateLibrary(_ library: LibraryStore) {
-        guard ProcessInfo.processInfo.arguments.contains("-GRSampleLibrary"), library.favourites().isEmpty else { return }
+    static func populateLibrary(_ library: LibraryStore, force: Bool = false) {
+        guard force || ProcessInfo.processInfo.arguments.contains("-GRSampleLibrary"), library.favourites().isEmpty else { return }
         let list = stations
         guard list.count > 10 else { return }
         for s in [list[0], list[5], list[9], list[1], list[2]] { library.save(s) }

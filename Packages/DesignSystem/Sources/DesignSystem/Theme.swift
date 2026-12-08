@@ -218,3 +218,10 @@ public func placeholderHex(for text: String) -> UInt32 {
     let h = text.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0x7fffffff }
     return palette[h % palette.count]
 }
+
+#Preview("Backgrounds") {
+    HStack(spacing: 0) {
+        SkinBackground().skinned(.aegean)
+        SkinBackground(tint: .pink).skinned(.light)
+    }
+}

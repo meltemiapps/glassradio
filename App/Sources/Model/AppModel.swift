@@ -55,10 +55,10 @@ final class AppModel {
     private var liveActivity: LiveActivityController?
     #endif
 
-    init(inMemory: Bool = false) {
+    init(inMemory: Bool = false, sampleData: Bool = false) {
         let arguments = ProcessInfo.processInfo.arguments
         #if DEBUG
-        let sample = arguments.contains("-GRSampleData")
+        let sample = sampleData || arguments.contains("-GRSampleData")
         if arguments.contains("-GRResetState") {
             UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier ?? "")
         }
@@ -116,6 +116,14 @@ final class AppModel {
     }
 
     #if DEBUG
+    /// For #Preview: the offline sample directory and a ready-made library, in memory.
+    static func preview(playing: Bool = false) -> AppModel {
+        let model = AppModel(inMemory: true, sampleData: true)
+        SampleDirectory.populateLibrary(model.library, force: true)
+        if playing, let first = model.library.favourites().first?.station { model.play(first) }
+        return model
+    }
+
     /// UI tests and screenshots: `-GRScene favourites|schedule|search|nowplaying|settings|station`. Opens a screen without
     /// tapping, so the same script works in every language and on every device.
     private func applyLaunchScene(_ scene: String?) {

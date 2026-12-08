@@ -8,6 +8,7 @@ import FeedKit
 /// A station's profile: play or preview, save, categories, share; contact details and social profiles as links out;
 /// recent posts from its public feeds; hosts and guests; weekly schedule; recorded shows.
 struct StationDetailView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
@@ -81,7 +82,10 @@ struct StationDetailView: View {
     // MARK: Header and actions
 
     private var header: some View {
-        HStack(alignment: .top, spacing: 16) {
+        // At accessibility text sizes the artwork goes above the text so names and badges get the full width.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+        return layout {
             StationArtwork(name: station.name, url: station.faviconURL, size: 112, cornerRadius: 26)
                 .shadow(color: placeholderColor(for: station.name).opacity(0.4), radius: 24, y: 10)
             VStack(alignment: .leading, spacing: 4) {
@@ -95,11 +99,12 @@ struct StationDetailView: View {
                 if !place.isEmpty {
                     Label(place.joined(separator: ", "), systemImage: "mappin").font(.subheadline).foregroundStyle(theme.secondaryText)
                 }
-                HStack(spacing: 6) {
+                FlowLayout(spacing: 6) {
                     if !station.codec.isEmpty, station.codec.uppercased() != "UNKNOWN" { TagChip(station.codec.uppercased()) }
                     if station.bitrate > 0 { TagChip("\(station.bitrate) kbps") }
                     if station.isHTTPS {
                         Label("HTTPS", systemImage: "lock.fill").font(.footnote.weight(.semibold)).foregroundStyle(theme.secondaryText)
+                            .fixedSize()
                             .accessibilityLabel(Text("Secure stream"))
                     }
                 }

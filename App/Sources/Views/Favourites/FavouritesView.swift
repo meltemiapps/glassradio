@@ -169,7 +169,7 @@ struct FavouritesView: View {
 }
 
 /// Recently played inside Favourites, with Clear (and Undo).
-private struct RecentSection: View {
+struct RecentSection: View {
     @Environment(AppModel.self) private var model
     @Query(sort: \RecentPlay.playedAt, order: .reverse) private var plays: [RecentPlay]
 

@@ -399,3 +399,36 @@ public struct IconTile: View {
     .skinBackdrop()
     .skinned(.aegean)
 }
+
+#Preview("Rows and artwork") {
+    VStack(spacing: 12) {
+        RowContainer { HStack { StationArtwork(name: "Kyma 98.4", url: nil); Text("Kyma 98.4"); Spacer(); LiveBadge("LIVE") } }
+        RowContainer(cards: false) { HStack { Monogram(name: "Ñandú", size: 44); Text("Ñandú Estéreo") } }
+        HStack { PlayStateSymbol(.play); PlayStateSymbol(.pause); PlayStateSymbol(.buffering); PlayStateSymbol(.stop); LevelMeter(isPlaying: true) }
+        IconTile(symbol: "globe", color: .blue)
+    }
+    .padding()
+    .skinned(.aegean)
+}
+
+#Preview("States") {
+    ScrollView {
+        SectionTitle(Text("Popular"))
+        SkeletonRows(count: 3)
+        StateMessage(symbol: "wifi.slash", title: Text("You're offline"), message: Text("Showing saved stations."),
+                     actionTitle: Text("Try again")) {}
+        FlowLayout { ForEach(["jazz", "news", "pop", "greek"], id: \.self) { TagChip($0, selected: $0 == "jazz") } }
+    }
+    .padding()
+    .skinned(.light)
+}
+
+#Preview("Pickers and layout") {
+    @Previewable @State var skin = Skin.aegean
+    VStack {
+        PillPicker(selection: $skin, options: [(.aegean, "Aegean"), (.light, "Light")])
+        ProportionalHStack(spacing: 8) { Color.red; Color.blue }.frame(height: 40)
+    }
+    .padding()
+    .skinned(skin)
+}

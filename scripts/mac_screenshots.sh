@@ -38,7 +38,12 @@ for lang in $langs; do
       sleep 3
       id=$(osascript -l JavaScript scripts/window_ids.js "Glass Radio" | awk '{print $1}')
       [[ -n "$id" ]] && screencapture -x -o -l "$id" "build/tmp/mac-raw.png"
-      osascript -e 'tell application "Glass Radio" to quit' >/dev/null 2>&1
+      osascript -e 'with timeout of 5 seconds
+        tell application "Glass Radio" to quit
+      end timeout' >/dev/null 2>&1
+      sleep 2
+      # A sheet (Now Playing, Settings) can hold up Quit: stop only the instance this script launched.
+      pkill -f "$APP/Contents/MacOS/Glass Radio" 2>/dev/null
       wait
       [[ -n "$id" ]] && python3 -c "
 from PIL import Image; im=Image.open('build/tmp/mac-raw.png').convert('RGB'); im.resize((2880,1800), Image.LANCZOS).save('$out/$lang-$style-$scene.png')"
