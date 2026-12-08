@@ -195,3 +195,23 @@ struct StreamingTests {
         #expect(player.sleepTimerEndsAt == nil)
     }
 }
+
+@Suite("On-demand shows", .serialized)
+@MainActor
+struct OnDemandTests {
+    @Test func pausesInPlaceAndSeeks() async throws {
+        let file = try #require(Bundle.module.url(forResource: "tone", withExtension: "mp3", subdirectory: "Fixtures"))
+        let player = RadioPlayer(registerRemoteCommands: false)
+        player.isMuted = true
+        player.play(PlayableStation(id: "ep", name: "Episode", streamURL: file, isOnDemand: true))
+        let clock = ContinuousClock(), deadline = clock.now + .seconds(15)
+        while clock.now < deadline, !(player.state == .playing && player.duration > 0) { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(player.state == .playing)
+        #expect(player.duration > 5)
+        player.pause()
+        #expect(player.state == .paused)
+        player.seek(to: 3)
+        #expect(abs(player.position - 3) < 0.6)
+        player.stop()
+    }
+}

@@ -16,9 +16,15 @@ public struct PlayableStation: Equatable, Hashable, Sendable, Codable, Identifia
     public var artworkURL: URL?
     /// Shown under the station name on the lock screen when no song title is known (for example the city).
     public var subtitle: String?
+    /// A recorded show (podcast episode) rather than a live stream: it can pause in place and seek.
+    public var isOnDemand: Bool
+    /// For on-demand shows, the station the show belongs to.
+    public var stationID: String?
 
-    public init(id: String, name: String, streamURL: URL, artworkURL: URL? = nil, subtitle: String? = nil) {
+    public init(id: String, name: String, streamURL: URL, artworkURL: URL? = nil, subtitle: String? = nil,
+                isOnDemand: Bool = false, stationID: String? = nil) {
         self.id = id; self.name = name; self.streamURL = streamURL; self.artworkURL = artworkURL; self.subtitle = subtitle
+        self.isOnDemand = isOnDemand; self.stationID = stationID
     }
 }
 
@@ -64,6 +70,9 @@ public final class RadioPlayer {
     public private(set) var sleepTimerEndsAt: Date?
     /// Recent song titles for this session, newest first (at most 20).
     public private(set) var trackHistory: [TrackInfo] = []
+    /// Position and length of an on-demand show, in seconds (0 for live streams).
+    public private(set) var position: TimeInterval = 0
+    public private(set) var duration: TimeInterval = 0
 
     // MARK: Settings
 
@@ -84,6 +93,9 @@ public final class RadioPlayer {
     public var artworkLoader: (@Sendable (PlayableStation) async -> Data?)?
     /// Called whenever station, state or track changes, for widgets, Live Activities and Handoff.
     public var onChange: (() -> Void)?
+    /// Rewrites a stream URL before playing. Debug builds use it to play bundled sample audio for fictional
+    /// stations (screenshots and UI tests); release builds never set it.
+    public var streamURLOverride: (@Sendable (URL) -> URL)?
 
     // MARK: Private
 
@@ -119,6 +131,8 @@ public final class RadioPlayer {
         self.station = station
         track = nil
         trackHistory = []
+        position = 0
+        duration = 0
         artworkData = nil
         attempt = 0
         userPaused = false
@@ -128,9 +142,16 @@ public final class RadioPlayer {
     }
 
     public func pause() {
-        guard station != nil else { return }
+        guard let station else { return }
         userPaused = true
         reconnectTask?.cancel()
+        if station.isOnDemand, player.currentItem != nil {
+            player.pause()
+            state = .paused
+            updateNowPlaying()
+            changed()
+            return
+        }
         // A live stream can't be paused and resumed in place without falling behind; drop the item and reconnect
         // on resume, so "play" always means "live".
         player.pause()
@@ -142,10 +163,24 @@ public final class RadioPlayer {
     }
 
     public func resume() {
-        guard station != nil else { return }
+        guard let station else { return }
         userPaused = false
         attempt = 0
+        if station.isOnDemand, player.currentItem != nil {
+            player.play()
+            return
+        }
         start()
+    }
+
+    /// Jumps to a time in an on-demand show (chapters, transcript lines). Live streams ignore it.
+    public func seek(to seconds: TimeInterval) {
+        guard station?.isOnDemand == true, player.currentItem != nil else { return }
+        let target = max(0, duration > 0 ? min(seconds, duration - 1) : seconds)
+        position = target
+        player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+        if userPaused { resume() }
+        updateNowPlaying()
     }
 
     public func togglePlayPause() {
@@ -214,7 +249,8 @@ public final class RadioPlayer {
         #endif
         Task { [weak self] in
             guard let self else { return }
-            let url = await self.resolver.resolve(station.streamURL)
+            let source = self.streamURLOverride?(station.streamURL) ?? station.streamURL
+            let url = source.isFileURL ? source : await self.resolver.resolve(source)
             guard gen == self.generation else { return }
             self.load(url, generation: gen)
         }
@@ -288,7 +324,19 @@ public final class RadioPlayer {
         ]
     }
 
+    private var timeObserver: Any?
+
     private func observePlayer() {
+        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] time in
+            MainActor.assumeIsolated {
+                guard let self, self.station?.isOnDemand == true else { return }
+                self.position = time.seconds.isFinite ? time.seconds : 0
+                if let d = self.player.currentItem?.duration.seconds, d.isFinite, d > 0, d != self.duration {
+                    self.duration = d
+                    self.updateNowPlaying()
+                }
+            }
+        }
         let observation = player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
             let status = player.timeControlStatus
             Task { @MainActor in self?.timeControlChanged(status) }
@@ -341,6 +389,13 @@ public final class RadioPlayer {
 
         if let error, Self.isUnsupportedFormat(error) {
             state = .failed(.unsupportedFormat)
+            updateNowPlaying(); changed()
+            return
+        }
+        if station?.isOnDemand == true, error == nil {
+            // An on-demand show that ends has simply finished.
+            state = .paused
+            userPaused = true
             updateNowPlaying(); changed()
             return
         }
@@ -403,10 +458,16 @@ public final class RadioPlayer {
             Task { @MainActor in self?.onPrevious?() }
             return .success
         }
-        // Live radio can't seek or skip by time.
+        // Live radio can't seek or skip by time; recorded shows can scrub (enabled per item).
         for command in [center.seekForwardCommand, center.seekBackwardCommand, center.skipForwardCommand,
                         center.skipBackwardCommand, center.changePlaybackPositionCommand, center.changePlaybackRateCommand] {
             command.isEnabled = false
+        }
+        center.changePlaybackPositionCommand.addTarget { [weak self] event in
+            guard let event = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
+            let time = event.positionTime
+            Task { @MainActor in self?.seek(to: time) }
+            return .success
         }
     }
 
@@ -416,10 +477,15 @@ public final class RadioPlayer {
             MPMediaItemPropertyTitle: track?.title ?? station.name,
             MPMediaItemPropertyArtist: track?.artist ?? (track == nil ? (station.subtitle ?? "") : station.name),
             MPMediaItemPropertyAlbumTitle: station.name,
-            MPNowPlayingInfoPropertyIsLiveStream: true,
+            MPNowPlayingInfoPropertyIsLiveStream: !station.isOnDemand,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
             MPNowPlayingInfoPropertyPlaybackRate: state == .playing ? 1.0 : 0.0
         ]
+        if station.isOnDemand {
+            info[MPMediaItemPropertyPlaybackDuration] = duration
+            info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = position
+        }
+        MPRemoteCommandCenter.shared().changePlaybackPositionCommand.isEnabled = station.isOnDemand
         if let data = artworkData, let artwork = Self.artwork(from: data) {
             info[MPMediaItemPropertyArtwork] = artwork
         }

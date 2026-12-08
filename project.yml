@@ -75,6 +75,7 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSSupportsLiveActivities: true
         NSUserActivityTypes: [com.meltemiapps.glassradio.station]
+        NSLocationDefaultAccuracyReduced: true
         NSLocationWhenInUseUsageDescription: Glass Radio uses your approximate location once, on this device, to find stations near you. It never leaves your device.
         NSCalendarsWriteOnlyAccessUsageDescription: Glass Radio adds the shows you choose to your calendar. It cannot read your calendar.
         NSAlarmKitUsageDescription: Glass Radio wakes you with an alarm and then plays the station you chose.
