@@ -25,7 +25,11 @@ enum WidgetBridge {
         comparable.updated = last?.updated ?? snapshot.updated
         guard comparable != last else { return }
         last = snapshot
-        snapshot.save()
-        WidgetCenter.shared.reloadAllTimelines()
+        // Write off the main thread: file I/O in the App Group container must never hold up launch or playback.
+        let toSave = snapshot
+        Task.detached(priority: .utility) {
+            toSave.save()
+            await MainActor.run { WidgetCenter.shared.reloadAllTimelines() }
+        }
     }
 }

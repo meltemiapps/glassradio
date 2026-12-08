@@ -38,3 +38,14 @@ its `docs/TESTFLIGHT.md`, `docs/appstore/review-notes.md`, and the Meltemi Apps 
 - **Internal TestFlight group** only (no Beta App Review).
 - **Fictional stations only** in sample data and screenshots.
 - **Deep links:** `glassradio://`.
+
+## Learned on Glass Radio
+- **macOS App Groups need the Team ID prefix** (`<TEAMID>.com.example.app`), not `group.*`. With `group.*` a development
+  build blocks on the first write to the container while macOS asks for "access data from other apps", and XCUITest sees
+  an app with no window. Also: never write to the container on the main thread at launch.
+- **iOS 26 search tab:** put `.searchable` on the `TabView` and add `.tabViewSearchActivation(.searchTabSelection)`;
+  `.searchable` inside the search tab's stack shows no field at all.
+- **`onChange(of:)` skips the initial value.** Requests set before a view appears (cold-start deep links, Handoff)
+  need `initial: true`.
+- **XCUITest first launch can drop its launch arguments.** Do a warm-up launch, and verify sample data before a
+  screenshot.

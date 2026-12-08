@@ -2,6 +2,8 @@
 APP_DISPLAY_NAME = Glass Radio
 APP_BUNDLE_ID = com.meltemiapps.glassradio
 APP_GROUP_ID = group.com.meltemiapps.glassradio
+// macOS app groups use the Team ID prefix: a group.* ID makes macOS ask "access data from other apps" and blocks the write.
+APP_GROUP_ID[sdk=macosx*] = $(DEVELOPMENT_TEAM).com.meltemiapps.glassradio
 // Signing team: DEVELOPMENT_TEAM is set in Config/Local.xcconfig (git-ignored, included at the end).
 DEVELOPMENT_TEAM =
 CODE_SIGN_STYLE = Automatic

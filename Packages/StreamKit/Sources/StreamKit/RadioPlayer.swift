@@ -204,7 +204,12 @@ public final class RadioPlayer {
         MPNowPlayingInfoCenter.default().playbackState = .stopped
         #endif
         #if os(iOS)
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        if #available(iOS 27, *) {
+            // Asynchronous: deactivation can take a while and must not block the main thread.
+            AVAudioSession.sharedInstance().deactivate(options: .notifyOthersOnDeactivation) { _, _ in }
+        } else {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
         #endif
         changed()
     }
@@ -245,7 +250,11 @@ public final class RadioPlayer {
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default, policy: .longFormAudio)
-        try? session.setActive(true)
+        if #available(iOS 27, *) {
+            session.activate(options: []) { _, _ in }
+        } else {
+            try? session.setActive(true)
+        }
         #endif
         Task { [weak self] in
             guard let self else { return }
