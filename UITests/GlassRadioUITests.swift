@@ -15,7 +15,8 @@ class GlassRadioUITestCase: XCTestCase {
     func launch(_ extra: [String] = [], language: String? = nil) {
         app.launchArguments += extra
         if let language {
-            app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
+            let locale = ["el": "el_GR", "en-GB": "en_GB", "es-MX": "es_MX"][language] ?? language.replacingOccurrences(of: "-", with: "_")
+            app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         }
         app.launch()
     }
@@ -44,7 +45,9 @@ class GlassRadioUITestCase: XCTestCase {
     }
 
     func waitFor(_ e: XCUIElement, _ timeout: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(e.waitForExistence(timeout: timeout), "Missing \(e)", file: file, line: line)
+        let found = e.waitForExistence(timeout: timeout)
+        if !found { print("HIERARCHY-START\n\(app.debugDescription.prefix(12_000))\nHIERARCHY-END") }
+        XCTAssertTrue(found, "Missing \(e)", file: file, line: line)
     }
 }
 
@@ -76,7 +79,6 @@ final class SmokeTests: GlassRadioUITestCase {
         launch()
         openSearch()
         let field = app.searchFields.firstMatch
-        if !field.waitForExistence(timeout: 8) { print("HIERARCHY-START\n\(app.debugDescription)\nHIERARCHY-END") }
         waitFor(field)
         field.tap()
         field.typeText("Kyma")
@@ -103,7 +105,7 @@ final class SmokeTests: GlassRadioUITestCase {
         launch(["-GRSampleLibrary", "-GRScene", "favourites"])
         waitFor(element(prefix: "station-row-"))
         app.terminate()
-        app.launchArguments = ["-GRSampleData", "-GRMuted", "-GRSampleLibrary", "-GRScene", "schedule"]
+        app.launchArguments = ["-GRSampleData", "-GRMuted", "-GRSampleLibrary", "-GRScene", "schedule", "-ApplePersistenceIgnoreState", "YES"]
         app.launch()
         waitFor(element(prefix: "schedule-"))
     }
@@ -117,15 +119,26 @@ final class ScreenshotTests: GlassRadioUITestCase {
         let env = ProcessInfo.processInfo.environment
         let language = env["GR_LANG"] ?? env["TEST_RUNNER_GR_LANG"] ?? "en-GB"
         let styles = (env["GR_STYLES"] ?? env["TEST_RUNNER_GR_STYLES"] ?? "light,dark").split(separator: ",").map(String.init)
+        // Warm-up: the first launch after installing sometimes starts without its arguments.
+        app.launch()
+        app.terminate()
         for style in styles {
             for scene in scenes {
-                app = XCUIApplication()
-                app.launchArguments = ["-GRSampleData", "-GRResetState", "-GRMuted", "-GRSampleLibrary", "-GRScene", scene,
-                                       "-skin", style == "dark" ? "aegean" : "light"]
-                launch(language: language)
-                _ = element(prefix: "station-row-").waitForExistence(timeout: 8)
+                var attempt = 0
+                repeat {
+                    attempt += 1
+                    app = XCUIApplication()
+                    app.launchArguments = ["-GRSampleData", "-GRResetState", "-GRMuted", "-GRSampleLibrary", "-GRScene", scene,
+                                           "-ApplePersistenceIgnoreState", "YES", "-skin", style == "dark" ? "aegean" : "light"]
+                    launch(language: language)
+                    _ = element(prefix: "station-row-").waitForExistence(timeout: 8)
+                    // Sample data only: every sample station ID starts with 5a3b1e00-0000-4000-8000-. Retry if real data appeared.
+                    if app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'station-row-' AND NOT identifier BEGINSWITH 'station-row-5a3b1e00-0000-4000-8000-'")).count == 0 { break }
+                    app.terminate()
+                } while attempt < 3
                 if scene == "search" {
                     let field = app.searchFields.firstMatch
+                    if !field.exists { openSearch() }
                     if field.waitForExistence(timeout: 5) { field.tap(); field.typeText("ra") }
                 }
                 sleep(2)

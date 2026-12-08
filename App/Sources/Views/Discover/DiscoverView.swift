@@ -169,7 +169,7 @@ struct BrowseGrid: View {
         (.countries, "Countries", "globe.europe.africa.fill", 0x2F6FDB),
         (.languages, "Languages", "character.bubble.fill", 0x6E4BD8),
         (.genres, "Genres", "guitars.fill", 0xB0306A),
-        (.alphabet, "A–Z", "textformat.abc", 0x8A5A00)
+        (.alphabet, "A–Z", "character.textbox", 0x8A5A00)
     ]
 
     var body: some View {

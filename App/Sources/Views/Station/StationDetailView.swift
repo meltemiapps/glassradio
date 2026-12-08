@@ -112,10 +112,8 @@ struct StationDetailView: View {
     private var actions: some View {
         let saved = model.isFavourite(station)
         let current = model.isCurrent(station)
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { actionButtons(saved: saved, current: current) }
-            VStack(alignment: .leading, spacing: 10) { actionButtons(saved: saved, current: current) }
-        }
+        // Wraps onto a second line on narrow screens and at large text sizes, keeping Play and Save side by side.
+        return FlowLayout(spacing: 10) { actionButtons(saved: saved, current: current) }
     }
 
     @ViewBuilder

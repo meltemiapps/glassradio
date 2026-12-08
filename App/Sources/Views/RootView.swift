@@ -145,7 +145,7 @@ struct SplitRoot: View {
                     Label("Countries", systemImage: "globe.europe.africa").tag(SidebarItem.browse(.countries))
                     Label("Languages", systemImage: "character.bubble").tag(SidebarItem.browse(.languages))
                     Label("Genres", systemImage: "guitars").tag(SidebarItem.browse(.genres))
-                    Label("A–Z", systemImage: "textformat.abc").tag(SidebarItem.browse(.alphabet))
+                    Label("A–Z", systemImage: "character.textbox").tag(SidebarItem.browse(.alphabet))
                 }
                 if !categories.isEmpty {
                     Section("Categories") {
