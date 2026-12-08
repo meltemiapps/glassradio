@@ -37,6 +37,14 @@ public struct StationArtwork: View {
     var size: CGFloat
     var cornerRadius: CGFloat?
 
+    /// Logos load over HTTPS only (App Transport Security exempts audio, not images); http links are upgraded.
+    static func secure(_ url: URL?) -> URL? {
+        guard let url, url.scheme == "https" || url.scheme == "http" else { return nil }
+        var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        parts?.scheme = "https"
+        return parts?.url
+    }
+
     public init(name: String, url: URL?, size: CGFloat = 52, cornerRadius: CGFloat? = nil) {
         self.name = name; self.url = url; self.size = size; self.cornerRadius = cornerRadius
     }
@@ -45,7 +53,7 @@ public struct StationArtwork: View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius ?? size * 0.24, style: .continuous)
         ZStack {
             Monogram(name: name, size: size)
-            if let url, url.scheme == "https" || url.scheme == "http" {
+            if let url = Self.secure(url) {
                 AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
                     if case .success(let image) = phase {
                         image.resizable().scaledToFill()

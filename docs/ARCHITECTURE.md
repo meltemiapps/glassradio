@@ -31,7 +31,8 @@ detached tasks.
 
 ## Privacy rules in code
 
-- One `URLSession` configuration (`URLSession.privacySession()`): no cookies, no cache sharing, a generic user agent.
+- Directory, feed and schedule requests use `URLSession.privacySession()`: no cookies, a generic user agent. Station logos
+  load with SwiftUI's `AsyncImage`, always over HTTPS.
 - Location: requested only from Near Me, reduced accuracy, matched offline against `App/Resources/Gazetteer/cities.tsv`.
 - Calendar: write-only access.
 

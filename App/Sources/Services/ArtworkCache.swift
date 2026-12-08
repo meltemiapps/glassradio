@@ -11,14 +11,19 @@ actor ArtworkCache {
     private let session = URLSession.privacySession(timeout: 10)
 
     func data(for url: URL?) async -> Data? {
-        guard let url, url.scheme == "https" || url.scheme == "http" else { return nil }
-        if let cached = memory[url] { return cached }
+        guard let original = url, original.scheme == "https" || original.scheme == "http" else { return nil }
+        if let cached = memory[original] { return cached }
+        // App Transport Security allows plain HTTP for audio only. Logos are fetched over HTTPS; most station sites
+        // serve both, and the monogram stands in for the rest.
+        var parts = URLComponents(url: original, resolvingAgainstBaseURL: false)
+        parts?.scheme = "https"
+        guard let url = parts?.url else { return nil }
         var request = URLRequest(url: url)
         request.setValue("GlassRadio/1.0", forHTTPHeaderField: "User-Agent")
         guard let (data, response) = try? await session.data(for: request),
               (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
               data.count < 4_000_000, CGImageSourceCreateWithData(data as CFData, nil) != nil else { return nil }
-        memory[url] = data
+        memory[original] = data
         return data
     }
 
