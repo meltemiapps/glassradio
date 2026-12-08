@@ -40,3 +40,9 @@ Newest last. Each entry: what, why.
 13. **Debug-only sample directory.** `-GRSampleData` swaps the network for 18 fictional stations and a bundled tone, so UI
     tests, screenshots and App Review demos never depend on third-party streams. It is compiled out of Release builds
     (`#if DEBUG`), and the tone is excluded from Release by `EXCLUDED_SOURCE_FILE_NAMES`.
+14. **CarPlay is off until Apple grants the entitlement.** CarPlay audio apps need `com.apple.developer.carplay-audio`, which Apple grants on request. Without it a CarPlay scene
+    cannot launch in the simulator or on a device, so it could not be tested here. `FeatureFlags.carPlay` stays off, the
+    `CARPLAY` compile flag is reserved, and the request is in NEEDS_HUMAN.md. Lock-screen, AirPlay and Siri controls
+    already cover in-car use through the phone's Now Playing.
+15. **Station logos load only over HTTPS.** App Transport Security allows plain HTTP for stream audio (`NSAllowsArbitraryLoadsInMedia`) but not images. Logo
+    URLs are upgraded from http to https; when a site has no HTTPS the monogram shows instead. No ATS exceptions added.

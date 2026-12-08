@@ -1,6 +1,6 @@
 # Design review
 
-Build: 1.0.0 (202612080304). Screens in `qa/screenshots/<ios|ipad|mac>/<lang>-<light|dark>-<scene>.png`, captured by
+Build: 1.0.0 (202612080346). Screens in `qa/screenshots/<ios|ipad|mac>/<lang>-<light|dark>-<scene>.png`, captured by
 `scripts/screenshots.sh` (iPhone 17 Pro and iPad Pro 13-inch (M5), iOS 27.2 simulators) and
 `scripts/mac_screenshots.sh` (Mac window only, 1440 × 900 pt). Fictional sample data throughout.
 Scenes: Discover, Favourites, Schedule, Search, Now Playing, Station, Settings. Looks: Light and Aegean (dark).

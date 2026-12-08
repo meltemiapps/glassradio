@@ -8,3 +8,25 @@ Things only you can do. Everything else is done or feature-flagged.
    App Store Connect API › generate a key with the App Manager role, save it as
    `~/.appstoreconnect/private_keys/AuthKey_<KeyID>.p8`, then run `scripts/asc.py status` with
    `ASC_KEY_ID` and `ASC_ISSUER_ID` set.
+
+2. **CarPlay audio entitlement.** Request it at developer.apple.com/contact/carplay (Audio app). When granted, add
+   `com.apple.developer.carplay-audio` to `App/Support/GlassRadio-iOS.entitlements` and set
+   `GLASSRADIO_FLAGS = CARPLAY` in `Config/Base.xcconfig`. The CarPlay templates (favourites, recents, now playing)
+   are not built yet: without the entitlement they cannot be run or tested. `FeatureFlags.carPlay` is off.
+
+3. **Mac UI tests: approve UI automation once.** Run `scripts/test.sh ui mac` while at the Mac and approve the
+   "Enable UI Automation" prompt (password or Touch ID). Unattended runs time out at that step.
+
+4. **App Review screen recording.** Follow `release/SCREEN_RECORDING_SCRIPT.md` on a real iPhone (Control Centre ›
+   Screen Recording), then upload it with the review notes when you submit. Not needed for TestFlight.
+
+5. **Website pages.** App Store metadata points to `https://meltemiapps.co.uk/glassradio/` (marketing),
+   `/glassradio/support/` and `/glassradio/privacy/`. Add those pages to meltemiapps-site (copy from `PRIVACY.md` and
+   `README.md`) before submission.
+
+6. **App Store screenshots of the Mac (optional).** The Mac set was captured on a 1080p display and scaled 2× to
+   2880 × 1800. It is accepted by App Store Connect but slightly soft; recapture on a Retina display with
+   `scripts/mac_screenshots.sh` if you prefer.
+
+7. **Publishing the source.** Nothing has been pushed. The repository includes ~190 MB of QA screenshots under
+   `qa/screenshots/`; consider removing them from history (or using Git LFS) before publishing.
