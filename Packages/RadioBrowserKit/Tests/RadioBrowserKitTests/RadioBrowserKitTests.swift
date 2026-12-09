@@ -234,6 +234,22 @@ struct LocaleSortingTests {
         #expect(DirectoryNames.directoryLanguage(for: "es") == "spanish")
     }
 
+    @Test func languageListMergesVariantsAndDropsLinks() {
+        let raw = [DirectoryFacet(name: "greek", code: "el", stationCount: 300),
+                   DirectoryFacet(name: "Greek.", stationCount: 4),
+                   DirectoryFacet(name: "GREEK", stationCount: 1),
+                   DirectoryFacet(name: "english", code: "en", stationCount: 9000),
+                   DirectoryFacet(name: "https://example.com/radio", stationCount: 2),
+                   DirectoryFacet(name: "www.station.gr http", stationCount: 1),
+                   DirectoryFacet(name: "...", stationCount: 3)]
+        let merged = DirectoryFacet.mergedLanguages(raw)
+        #expect(merged.map(\.name) == ["english", "greek"])
+        let greek = try? #require(merged.first { $0.name == "greek" })
+        #expect(greek?.stationCount == 305)
+        #expect(greek?.code == "el")
+        #expect(!merged.contains { $0.name.contains("http") })
+    }
+
     @Test func universalSearchMatchesLocalisedCountryNames() {
         let countries = [DirectoryFacet(name: "Greece", code: "GR", stationCount: 900),
                          DirectoryFacet(name: "Germany", code: "DE", stationCount: 5000),

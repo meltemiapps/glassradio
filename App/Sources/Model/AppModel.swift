@@ -150,7 +150,7 @@ final class AppModel {
         async let l = try? client.languages()
         let (countries, languages) = await (c, l)
         if let countries { self.countries = countries.value.filter { $0.stationCount > 0 } }
-        if let languages { self.languages = languages.value.filter { $0.stationCount > 0 } }
+        if let languages { self.languages = DirectoryFacet.mergedLanguages(languages.value.filter { $0.stationCount > 0 }) }
         isOffline = countries == nil || countries?.isFromCache == true
     }
 

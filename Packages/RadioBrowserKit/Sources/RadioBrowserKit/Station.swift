@@ -194,3 +194,30 @@ public struct DirectoryServer: Hashable, Codable, Sendable {
     public var name: String
     public init(name: String) { self.name = name }
 }
+
+public extension DirectoryFacet {
+    /// The directory's language list, tidied: entries that differ only by case, spacing or punctuation ("Greek.",
+    /// "greek") become one, with their station counts added; tags that are web addresses are dropped. The merged entry
+    /// keeps the name and code of its largest member, so queries still use a name the directory knows.
+    static func mergedLanguages(_ facets: [DirectoryFacet]) -> [DirectoryFacet] {
+        func key(_ name: String) -> String {
+            String(name.lowercased().unicodeScalars.filter { CharacterSet.letters.contains($0) || CharacterSet.decimalDigits.contains($0) })
+        }
+        var groups: [String: [DirectoryFacet]] = [:]
+        var order: [String] = []
+        for facet in facets {
+            let lower = facet.name.lowercased()
+            guard !lower.contains("http"), !lower.contains("://") else { continue }
+            let k = key(facet.name)
+            guard !k.isEmpty else { continue }
+            if groups[k] == nil { order.append(k) }
+            groups[k, default: []].append(facet)
+        }
+        return order.compactMap { k -> DirectoryFacet? in
+            guard let members = groups[k], let largest = members.max(by: { $0.stationCount < $1.stationCount }) else { return nil }
+            let code = largest.code.isEmpty ? (members.first { !$0.code.isEmpty }?.code ?? "") : largest.code
+            return DirectoryFacet(name: largest.name, code: code, stationCount: members.reduce(0) { $0 + $1.stationCount })
+        }
+        .sorted { $0.stationCount > $1.stationCount }
+    }
+}
