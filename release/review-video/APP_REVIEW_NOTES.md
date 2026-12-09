@@ -1,5 +1,5 @@
 SCREEN RECORDING
-A recording made on an iPhone, under two minutes, is attached. It shows launch, playing a station and Now Playing, a station page with its schedule, Near Me, creating a category and Favourites, the Schedule tab, Settings › Privacy and About, and Wake to a Station. Search, adding a show reminder and the Lock Screen Live Activity are not in the recording; exact steps for them are below.
+A 100-second screen recording made on a physical iPhone running the latest iOS, with this build, is attached. It starts from launch and shows playing a station and Now Playing, search, a station page with its schedule and adding a show with a reminder, the Schedule tab, Settings, Near Me, categories and Favourites, Privacy and About, and Wake to a Station. The Lock Screen Live Activity cannot be screen-recorded on iPhone (recording stops at lock); steps for it are below.
 
 1. PURPOSE AND AUDIENCE
 Glass Radio is an internet radio player for iPhone, iPad and Mac, for anyone who listens to radio online, including people abroad who want to hear stations from home. It is in English (U.K.), Greek and Spanish (Mexico).

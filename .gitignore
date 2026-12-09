@@ -20,3 +20,4 @@ release/review-video/*.mp4
 
 # QA screenshots (large; kept on disk only)
 qa/screenshots/
+release/review-video/parts/

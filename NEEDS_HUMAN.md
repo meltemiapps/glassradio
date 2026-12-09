@@ -17,12 +17,13 @@ Things only you can do. Everything else is done or feature-flagged.
 3. **Mac UI tests: approve UI automation once.** Run `scripts/test.sh ui mac` while at the Mac and approve the
    "Enable UI Automation" prompt (password or Touch ID). Unattended runs time out at that step.
 
-4. **App Review screen recording.** Follow `release/SCREEN_RECORDING_SCRIPT.md` on a real iPhone (Control Centre ›
-   Screen Recording), then upload it with the review notes when you submit. Not needed for TestFlight.
+4. **Done (9 December 2026).** ~~**App Review screen recording.** Follow `release/SCREEN_RECORDING_SCRIPT.md` on a real iPhone (Control Centre ›
+   Screen Recording), then upload it with the review notes when you submit. Not needed for TestFlight.~~ A 100-second cut of two iPhone recordings was attached to
+   the iOS and Mac 1.0 submissions.
 
-5. **Website pages.** App Store metadata points to `https://meltemiapps.co.uk/glassradio/` (marketing),
+5. **Done (9 December 2026).** ~~**Website pages.** App Store metadata points to `https://meltemiapps.co.uk/glassradio/` (marketing),
    `/glassradio/support/` and `/glassradio/privacy/`. Add those pages to meltemiapps-site (copy from `PRIVACY.md` and
-   `README.md`) before submission.
+   `README.md`) before submission.~~ Pages are live and show the App Store badge.
 
 6. **App Store screenshots of the Mac (optional).** The Mac set was captured on a 1080p display and scaled 2× to
    2880 × 1800. It is accepted by App Store Connect but slightly soft; recapture on a Retina display with

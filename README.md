@@ -18,6 +18,12 @@ Internet radio for iPhone, iPad and Mac. Find any of the 50,000 stations in the 
 
 Available in English (U.K.), Greek and Spanish (Mexico).
 
+## Status
+
+- **iPhone and iPad:** 1.0.0 (build 202612090345) approved by App Review and released on 9 December 2026.
+  [Glass Radio on the App Store](https://apps.apple.com/app/glass-radio/id6844295223).
+- **Mac:** 1.0.0 (build 202612090345) submitted on 9 December 2026, waiting for review.
+
 ## Build
 
 Requirements: Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen). Deployment targets: iOS, iPadOS and
