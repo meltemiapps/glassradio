@@ -25,6 +25,10 @@ struct StationDetailView: View {
     @State private var liveItems: [LiveItem] = []
     @State private var loadingPosts = false
     @State private var importingSchedule = false
+    @State private var recordingIntro = false
+    @State private var recording = false
+    /// Open the Record sheet once the intro has closed (two sheets can't be on their way at once).
+    @State private var recordAfterIntro = false
 
     init(station: Station) {
         self.station = station
@@ -76,6 +80,11 @@ struct StationDetailView: View {
         .sheet(item: $editingPerson) { PersonEditor(station: station, person: $0) }
         .sheet(isPresented: $addingShow) { ShowEditor(station: station, show: nil) }
         .sheet(item: $editingShow) { ShowEditor(station: station, show: $0) }
+        .sheet(isPresented: $recordingIntro, onDismiss: {
+            if recordAfterIntro && model.recording.isEnabled { recording = true }
+            recordAfterIntro = false
+        }) { RecordingIntroView { recordAfterIntro = true } }
+        .sheet(isPresented: $recording) { RecordSheet(station: station) }
         .task(id: record?.feedURLString) { await loadFeeds() }
     }
 
@@ -138,6 +147,29 @@ struct StationDetailView: View {
         .glassButton()
         .accessibilityIdentifier("detail-save")
         AddToCategoryLabelButton(station: station)
+        if model.recording.canRecord(station) {
+            Button { startRecording() } label: { Label("Record", systemImage: "record.circle") }
+                .glassButton()
+                .accessibilityIdentifier("detail-record")
+        }
+    }
+
+    /// Record: explain it first if the listener hasn't turned recording on.
+    private func startRecording() {
+        if model.recording.isEnabled { recording = true } else { recordingIntro = true }
+    }
+
+    /// Record a show from the schedule every week (turning recording on first if needed).
+    private func recordEveryWeek(_ show: ScheduledShow) {
+        guard model.recording.isEnabled else { recordingIntro = true; return }
+        Task {
+            if await model.recording.recordEveryWeek(station, title: show.title, weekday: show.weekday, startMinute: show.startMinute,
+                                                     durationMinutes: show.durationMinutes, timeZone: show.timeZoneID) {
+                model.show(String(localized: "\(show.title) will be recorded every week"), undo: nil)
+            } else if let problem = model.recording.problem {
+                model.show(problem, undo: nil)
+            }
+        }
     }
 
     @ViewBuilder private var details: some View {
@@ -268,6 +300,11 @@ struct StationDetailView: View {
                 Button { editingShow = show } label: { ShowRow(show: show, stationName: nil) }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("show-\(show.title)")
+                    .contextMenu {
+                        if model.recording.canRecord(station) {
+                            Button { recordEveryWeek(show) } label: { Label("Record Every Week", systemImage: "record.circle") }
+                        }
+                    }
             }
         }
     }

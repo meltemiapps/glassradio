@@ -10,6 +10,8 @@ struct SettingsView: View {
     @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
     @State private var mirror: String?
+    @State private var recordingIntro = false
+    @State private var confirmErase = false
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -66,6 +68,23 @@ struct SettingsView: View {
             }
             .listRowBackground(theme.rowBackground)
 
+            if FeatureFlags.recording {
+                Section {
+                    if model.recording.isEnabled {
+                        NavigationLink { RecordingsView() } label: { Label("Recordings", systemImage: "record.circle") }
+                            .accessibilityIdentifier("settings-recordings")
+                        Button("Erase Recordings and Turn Off", role: .destructive) { confirmErase = true }
+                            .accessibilityIdentifier("settings-recording-erase")
+                    } else {
+                        Button { recordingIntro = true } label: { Label("Turn On Recording", systemImage: "record.circle") }
+                            .accessibilityIdentifier("settings-recording-on")
+                    }
+                } header: { Text("Recording") } footer: {
+                    Text("Optional. Records stations in the cloud with AsBroadcast, paid for with minute packs. Nothing is sent until you turn it on.")
+                }
+                .listRowBackground(theme.rowBackground)
+            }
+
             Section {
                 Toggle("Count plays in Radio Browser", isOn: $settings.countClicks)
                     .accessibilityIdentifier("count-clicks")
@@ -102,6 +121,20 @@ struct SettingsView: View {
             }
         }
         .task { mirror = await model.client.currentServer }
+        .sheet(isPresented: $recordingIntro) { RecordingIntroView() }
+        .confirmationDialog(Text("Erase your recordings?"), isPresented: $confirmErase, titleVisibility: .visible) {
+            Button("Erase and Turn Off", role: .destructive) {
+                Task {
+                    if await model.recording.eraseAndTurnOff() {
+                        model.show(String(localized: "Recordings erased"), undo: nil)
+                    } else if let problem = model.recording.problem {
+                        model.show(problem, undo: nil)
+                    }
+                }
+            }
+        } message: {
+            Text("AsBroadcast deletes your recordings, weekly repeats and any minutes you have left. This can't be undone.")
+        }
         .onChange(of: model.settings.lowDataMode) { _, new in model.player.lowDataMode = new }
         .onChange(of: model.settings.bufferSeconds) { _, new in model.player.bufferSeconds = new }
     }
@@ -113,12 +146,13 @@ struct PrivacyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Label("No data collected", systemImage: "checkmark.shield.fill").font(.title2.weight(.bold)).foregroundStyle(theme.accent)
-                Text("Glass Radio has no accounts, no analytics, no advertising, no crash reporting and no tracking. Nothing about you is collected by us or anyone else.")
+                Text("Glass Radio has no accounts, no analytics, no advertising, no crash reporting and no tracking. Unless you turn on Recording, nothing about you is collected by us or anyone else.")
                 privacyItem("Your library", "Favourites, categories, schedules, people and notes stay on this device. If you turn on iCloud sync, they go to your own private iCloud database, which only you can read.")
                 privacyItem("The station directory", "Searches and browsing go to the community Radio Browser directory with a generic “GlassRadio” identifier, no cookies and no device identifiers.")
                 privacyItem("Stations", "Audio, feeds and schedules come straight from each station's own servers, like opening a web page.")
                 privacyItem("Location", "Near Me asks once, only when you tap it, for an approximate location. It is matched to a town on this device; only the town, region and country names are used to search.")
                 privacyItem("Calendar and alarms", "Calendar access is write-only: Glass Radio can add shows but never read your calendar.")
+                privacyItem("Recording (optional)", "Off unless you turn it on. Then AsBroadcast, which records for Glass Radio, receives an anonymous App Store code for your download (no name or email), the stations and times you record, and your purchases of minutes. Recordings are deleted after 30 days; Settings › Erase Recordings deletes everything at once.")
                 Text("Glass Radio is free, open-source software under the GNU GPL, version 3 or later.").font(.footnote).foregroundStyle(theme.secondaryText)
             }
             .padding()

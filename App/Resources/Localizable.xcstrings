@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@ will be recorded every week": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το %@ θα ηχογραφείται κάθε εβδομάδα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se grabará cada semana"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "el": {
@@ -29,6 +45,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ · some of the stream was missing": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · λείπει μέρος της ροής"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · faltó parte de la transmisión"
           }
         }
       }
@@ -61,6 +93,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@"
+          }
+        }
+      }
+    },
+    "%lld hours of recording": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ώρες ηχογράφησης"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld horas de grabación"
           }
         }
       }
@@ -513,6 +561,38 @@
         }
       }
     },
+    "AsBroadcast deletes your recordings, weekly repeats and any minutes you have left. This can't be undone.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η AsBroadcast διαγράφει τις ηχογραφήσεις, τις εβδομαδιαίες επαναλήψεις και όσα λεπτά σας απομένουν. Αυτό δεν αναιρείται."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AsBroadcast borra tus grabaciones, las repeticiones semanales y los minutos que te queden. No se puede deshacer."
+          }
+        }
+      }
+    },
+    "AsBroadcast receives the station's name and stream address, the times you choose, and your purchases of minutes.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η AsBroadcast λαμβάνει το όνομα και τη διεύθυνση ροής του σταθμού, τις ώρες που επιλέγετε και τις αγορές λεπτών σας."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AsBroadcast recibe el nombre y la dirección de transmisión de la estación, los horarios que elijas y tus compras de minutos."
+          }
+        }
+      }
+    },
     "Athens": {
       "localizations": {
         "el": {
@@ -577,6 +657,38 @@
         }
       }
     },
+    "Book": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προγραμματισμός"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programar"
+          }
+        }
+      }
+    },
+    "Booked · %@": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προγραμματισμένη · %@"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programada · %@"
+          }
+        }
+      }
+    },
     "Browse": {
       "localizations": {
         "el": {
@@ -625,6 +737,22 @@
         }
       }
     },
+    "Buy Minutes": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αγορά λεπτών"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar minutos"
+          }
+        }
+      }
+    },
     "Calendar access is off. You can allow it in Settings.": {
       "localizations": {
         "el": {
@@ -669,6 +797,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calendario y alarmas"
+          }
+        }
+      }
+    },
+    "Can't reach AsBroadcast. Check your connection and try again.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν είναι δυνατή η σύνδεση με την AsBroadcast. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede conectar con AsBroadcast. Revisa tu conexión y vuelve a intentarlo."
           }
         }
       }
@@ -1121,6 +1265,22 @@
         }
       }
     },
+    "Delete this recording?": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγραφή αυτής της ηχογράφησης;"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar esta grabación?"
+          }
+        }
+      }
+    },
     "Directory server": {
       "localizations": {
         "el": {
@@ -1181,6 +1341,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Each week's recording appears above a week ahead. Stopping a repeat keeps what's already recorded.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση κάθε εβδομάδας εμφανίζεται παραπάνω μία εβδομάδα νωρίτερα. Αν σταματήσετε μια επανάληψη, ό,τι έχει ήδη ηχογραφηθεί παραμένει."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grabación de cada semana aparece arriba con una semana de anticipación. Si dejas de repetir, lo ya grabado se conserva."
           }
         }
       }
@@ -1281,6 +1457,54 @@
         }
       }
     },
+    "Erase Recordings and Turn Off": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγραφή ηχογραφήσεων και απενεργοποίηση"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar grabaciones y desactivar"
+          }
+        }
+      }
+    },
+    "Erase and Turn Off": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγραφή και απενεργοποίηση"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar y desactivar"
+          }
+        }
+      }
+    },
+    "Erase your recordings?": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγραφή των ηχογραφήσεών σας;"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Borrar tus grabaciones?"
+          }
+        }
+      }
+    },
     "Every day": {
       "localizations": {
         "el": {
@@ -1293,6 +1517,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todos los días"
+          }
+        }
+      }
+    },
+    "Every week": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κάθε εβδομάδα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada semana"
           }
         }
       }
@@ -1441,6 +1681,22 @@
         }
       }
     },
+    "Finishing…": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ολοκληρώνεται…"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminando…"
+          }
+        }
+      }
+    },
     "For example a translation, or the name in Latin letters.": {
       "localizations": {
         "el": {
@@ -1549,6 +1805,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Glass Radio no tiene cuentas, ni analíticas, ni publicidad, ni informes de fallos, ni rastreo. Ni nosotros ni nadie más recopila nada sobre ti."
+          }
+        }
+      },
+      "extractionState": "stale"
+    },
+    "Glass Radio has no accounts, no analytics, no advertising, no crash reporting and no tracking. Unless you turn on Recording, nothing about you is collected by us or anyone else.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Glass Radio δεν έχει λογαριασμούς, αναλυτικά στοιχεία, διαφημίσεις, αναφορές σφαλμάτων ή παρακολούθηση. Αν δεν ενεργοποιήσετε την Ηχογράφηση, δεν συλλέγεται τίποτα για εσάς, ούτε από εμάς ούτε από κανέναν άλλον."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Radio no tiene cuentas, analíticas, publicidad, informes de fallos ni rastreo. A menos que actives la Grabación, no se recopila nada sobre ti, ni nosotros ni nadie más."
           }
         }
       }
@@ -1809,6 +2082,22 @@
         }
       }
     },
+    "It won't be recorded. Minutes already used still count.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν θα ηχογραφηθεί. Τα λεπτά που έχουν ήδη χρησιμοποιηθεί μετράνε κανονικά."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se grabará. Los minutos ya usados sí cuentan."
+          }
+        }
+      }
+    },
     "Jazz": {
       "localizations": {
         "el": {
@@ -1885,6 +2174,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Idiomas"
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αργότερα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tarde"
           }
         }
       }
@@ -2081,6 +2386,38 @@
         }
       }
     },
+    "Minutes left": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λεπτά που απομένουν"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos restantes"
+          }
+        }
+      }
+    },
+    "Minutes left: %@": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λεπτά που απομένουν: %@"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutos restantes: %@"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "el": {
@@ -2141,6 +2478,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Name (optional)": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όνομα (προαιρετικό)"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre (opcional)"
           }
         }
       }
@@ -2285,6 +2638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siguiente favorita"
+          }
+        }
+      }
+    },
+    "No account. Glass Radio signs you in with an anonymous code from the App Store, so your recordings and minutes follow your Apple Account. AsBroadcast never learns your name or email.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χωρίς λογαριασμό. Το Glass Radio σας συνδέει με έναν ανώνυμο κωδικό από το App Store, ώστε οι ηχογραφήσεις και τα λεπτά σας να ακολουθούν τον λογαριασμό Apple σας. Η AsBroadcast δεν μαθαίνει ποτέ το όνομα ή το email σας."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin cuenta. Glass Radio te identifica con un código anónimo del App Store, así que tus grabaciones y minutos van con tu cuenta de Apple. AsBroadcast nunca conoce tu nombre ni tu correo."
           }
         }
       }
@@ -2465,6 +2834,54 @@
         }
       }
     },
+    "Not Now": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όχι τώρα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Not recorded: no minutes left": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ηχογραφήθηκε: δεν απέμεναν λεπτά"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se grabó: no quedaban minutos"
+          }
+        }
+      }
+    },
+    "Not recorded: the station's stream wasn't available": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ηχογραφήθηκε: η ροή του σταθμού δεν ήταν διαθέσιμη"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se grabó: la transmisión de la estación no estaba disponible"
+          }
+        }
+      }
+    },
     "Notes": {
       "localizations": {
         "el": {
@@ -2497,6 +2914,22 @@
         }
       }
     },
+    "Nothing is sent until you turn this on. You can erase everything and turn it off in Settings.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τίποτα δεν αποστέλλεται μέχρι να το ενεργοποιήσετε. Μπορείτε να τα διαγράψετε όλα και να το απενεργοποιήσετε στις Ρυθμίσεις."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se envía nada hasta que lo actives. Puedes borrarlo todo y desactivarlo en Configuración."
+          }
+        }
+      }
+    },
     "Nothing played yet": {
       "localizations": {
         "el": {
@@ -2525,6 +2958,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se reproduce nada"
+          }
+        }
+      }
+    },
+    "Nothing recorded yet. Open a station and tap Record.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Καμία ηχογράφηση ακόμα. Ανοίξτε έναν σταθμό και πατήστε Ηχογράφηση."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay grabaciones. Abre una estación y toca Grabar."
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τώρα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora"
           }
         }
       }
@@ -2641,6 +3106,22 @@
         }
       }
     },
+    "Off unless you turn it on. Then AsBroadcast, which records for Glass Radio, receives an anonymous App Store code for your download (no name or email), the stations and times you record, and your purchases of minutes. Recordings are deleted after 30 days; Settings › Erase Recordings deletes everything at once.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απενεργοποιημένη, εκτός αν την ενεργοποιήσετε. Τότε η AsBroadcast, που ηχογραφεί για το Glass Radio, λαμβάνει έναν ανώνυμο κωδικό App Store για τη λήψη σας (χωρίς όνομα ή email), τους σταθμούς και τις ώρες που ηχογραφείτε και τις αγορές λεπτών σας. Οι ηχογραφήσεις διαγράφονται μετά από 30 ημέρες· η επιλογή Ρυθμίσεις › Διαγραφή ηχογραφήσεων τα διαγράφει όλα μαζί."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivada a menos que la actives. Entonces AsBroadcast, que graba para Glass Radio, recibe un código anónimo del App Store de tu descarga (sin nombre ni correo), las estaciones y horarios que grabas y tus compras de minutos. Las grabaciones se borran a los 30 días; Configuración › Borrar grabaciones lo borra todo de una vez."
+          }
+        }
+      }
+    },
     "Offline: showing the last stations found": {
       "localizations": {
         "el": {
@@ -2705,6 +3186,22 @@
         }
       }
     },
+    "On now and coming up": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τώρα και επερχόμενες"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora y próximas"
+          }
+        }
+      }
+    },
     "Once": {
       "localizations": {
         "el": {
@@ -2717,6 +3214,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Una vez"
+          }
+        }
+      }
+    },
+    "One-off purchases, no subscription. Minutes don't expire. A recording only uses minutes while it records.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εφάπαξ αγορές, χωρίς συνδρομή. Τα λεπτά δεν λήγουν. Μια ηχογράφηση χρησιμοποιεί λεπτά μόνο όσο ηχογραφεί."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compras únicas, sin suscripción. Los minutos no caducan. Una grabación solo usa minutos mientras graba."
           }
         }
       }
@@ -2829,6 +3342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abre el perfil de la estación"
+          }
+        }
+      }
+    },
+    "Optional. Records stations in the cloud with AsBroadcast, paid for with minute packs. Nothing is sent until you turn it on.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προαιρετικό. Ηχογραφεί σταθμούς στο cloud με την AsBroadcast, με πακέτα λεπτών. Τίποτα δεν αποστέλλεται μέχρι να το ενεργοποιήσετε."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Graba estaciones en la nube con AsBroadcast, pagando con paquetes de minutos. No se envía nada hasta que lo actives."
           }
         }
       }
@@ -3153,6 +3682,22 @@
         }
       }
     },
+    "Plays the recording": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναπαράγει την ηχογράφηση"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce la grabación"
+          }
+        }
+      }
+    },
     "Popular in %@": {
       "localizations": {
         "el": {
@@ -3245,6 +3790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacidad"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πολιτική απορρήτου"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
           }
         }
       }
@@ -3357,6 +3918,262 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reconectando…"
+          }
+        }
+      }
+    },
+    "Record": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar"
+          }
+        }
+      }
+    },
+    "Record Every Week": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση κάθε εβδομάδα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar cada semana"
+          }
+        }
+      }
+    },
+    "Record a show now, at a time you choose, or every week. Recording happens on AsBroadcast's servers, so your phone can be off. Recordings are kept for 30 days.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογραφήστε μια εκπομπή τώρα, την ώρα που θέλετε ή κάθε εβδομάδα. Η ηχογράφηση γίνεται στους διακομιστές της AsBroadcast, οπότε το τηλέφωνό σας μπορεί να είναι κλειστό. Οι ηχογραφήσεις φυλάσσονται 30 ημέρες."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graba un programa ahora, a la hora que elijas o cada semana. La grabación se hace en los servidores de AsBroadcast, así que tu teléfono puede estar apagado. Las grabaciones se guardan 30 días."
+          }
+        }
+      }
+    },
+    "Record for up to": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση έως"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar hasta"
+          }
+        }
+      }
+    },
+    "Record radio in the cloud": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση ραδιοφώνου στο cloud"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graba radio en la nube"
+          }
+        }
+      }
+    },
+    "Recorded": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογραφημένες"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabadas"
+          }
+        }
+      }
+    },
+    "Recording": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación"
+          }
+        }
+      }
+    },
+    "Recording (optional)": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφηση (προαιρετική)"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación (opcional)"
+          }
+        }
+      }
+    },
+    "Recording booked": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση προγραμματίστηκε"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación programada"
+          }
+        }
+      }
+    },
+    "Recording isn't available on this copy of Glass Radio.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση δεν είναι διαθέσιμη σε αυτό το αντίγραφο του Glass Radio."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grabación no está disponible en esta copia de Glass Radio."
+          }
+        }
+      }
+    },
+    "Recording now": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογραφεί τώρα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabando ahora"
+          }
+        }
+      }
+    },
+    "Recording started": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση ξεκίνησε"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabación iniciada"
+          }
+        }
+      }
+    },
+    "Recording uses minutes. Buy them in packs; there's no subscription.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση χρησιμοποιεί λεπτά. Τα αγοράζετε σε πακέτα· δεν υπάρχει συνδρομή."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar usa minutos. Los compras en paquetes; no hay suscripción."
+          }
+        }
+      }
+    },
+    "Recording · stops early: out of minutes": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογραφεί · σταματά νωρίτερα: τελείωσαν τα λεπτά"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabando · se detendrá antes: sin minutos"
+          }
+        }
+      }
+    },
+    "Recordings": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογραφήσεις"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabaciones"
+          }
+        }
+      }
+    },
+    "Recordings erased": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι ηχογραφήσεις διαγράφηκαν"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabaciones borradas"
           }
         }
       }
@@ -4065,6 +4882,22 @@
         }
       }
     },
+    "Something went wrong. Please try again.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κάτι πήγε στραβά. Δοκιμάστε ξανά."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo salió mal. Vuelve a intentarlo."
+          }
+        }
+      }
+    },
     "Starting now on %@": {
       "localizations": {
         "el": {
@@ -4109,6 +4942,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Empieza en %lld min en %@"
+          }
+        }
+      }
+    },
+    "Starts within a minute. You can stop it sooner from Recordings.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ξεκινά μέσα σε ένα λεπτό. Μπορείτε να τη σταματήσετε νωρίτερα από τις Ηχογραφήσεις."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza en menos de un minuto. Puedes detenerla antes desde Grabaciones."
           }
         }
       }
@@ -4305,6 +5154,22 @@
         }
       }
     },
+    "Stop Repeating": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διακοπή επανάληψης"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de repetir"
+          }
+        }
+      }
+    },
     "Stopped": {
       "localizations": {
         "el": {
@@ -4481,6 +5346,22 @@
         }
       }
     },
+    "The App Store couldn't complete the purchase. Please try again.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το App Store δεν μπόρεσε να ολοκληρώσει την αγορά. Δοκιμάστε ξανά."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El App Store no pudo completar la compra. Vuelve a intentarlo."
+          }
+        }
+      }
+    },
     "The first screen shows popular stations from this region. It uses your region setting, not your location.": {
       "localizations": {
         "el": {
@@ -4493,6 +5374,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La primera pantalla muestra estaciones populares de esta región. Usa tu configuración de región, no tu ubicación."
+          }
+        }
+      }
+    },
+    "The recording and its audio are removed.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η ηχογράφηση και ο ήχος της αφαιρούνται."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminan la grabación y su audio."
           }
         }
       }
@@ -4593,6 +5490,22 @@
         }
       }
     },
+    "Times are in your time zone. Recordings are kept for 30 days.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι ώρες είναι στη ζώνη ώρας σας. Οι ηχογραφήσεις φυλάσσονται 30 ημέρες."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los horarios están en tu zona horaria. Las grabaciones se guardan 30 días."
+          }
+        }
+      }
+    },
     "Town names for Near Me: GeoNames (geonames.org), CC BY 4.0.": {
       "localizations": {
         "el": {
@@ -4689,6 +5602,22 @@
         }
       }
     },
+    "Turn On Recording": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενεργοποίηση ηχογράφησης"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar grabación"
+          }
+        }
+      }
+    },
     "Turn on notifications for Glass Radio in Settings to get reminders": {
       "localizations": {
         "el": {
@@ -4749,6 +5678,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versión"
+          }
+        }
+      }
+    },
+    "Waiting for approval. Your minutes are added as soon as the purchase goes through.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμονή για έγκριση. Τα λεπτά σας προστίθενται μόλις ολοκληρωθεί η αγορά."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando aprobación. Tus minutos se agregan en cuanto se complete la compra."
           }
         }
       }
@@ -4897,6 +5842,22 @@
         }
       }
     },
+    "You have no recording minutes left. Buy more to keep recording.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν σας απομένουν λεπτά ηχογράφησης. Αγοράστε κι άλλα για να συνεχίσετε."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No te quedan minutos de grabación. Compra más para seguir grabando."
+          }
+        }
+      }
+    },
     "You're offline": {
       "localizations": {
         "el": {
@@ -4925,6 +5886,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tu biblioteca"
+          }
+        }
+      }
+    },
+    "Your purchase went through. The minutes will be added the next time Glass Radio can reach AsBroadcast.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η αγορά σας ολοκληρώθηκε. Τα λεπτά θα προστεθούν την επόμενη φορά που το Glass Radio θα συνδεθεί με την AsBroadcast."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu compra se completó. Los minutos se agregarán la próxima vez que Glass Radio pueda conectarse con AsBroadcast."
           }
         }
       }

@@ -5,6 +5,9 @@ import EventKit
 import FeedKit
 import RadioBrowserKit
 import StreamKit
+#if !os(tvOS)
+import RecordingKit
+#endif
 
 /// A recorded show playing, with its Podcasting 2.0 extras.
 struct ShowContext {
@@ -78,6 +81,27 @@ enum CalendarService {
             return true
         } catch {
             return false
+        }
+    }
+}
+#endif
+
+#if !os(tvOS)
+extension AppModel {
+    /// Plays a cloud recording from AsBroadcast (fetching a fresh link if the old one has run out).
+    func playRecording(_ item: Recording) {
+        Task {
+            guard let ready = await recording.playable(item), let url = ready.playbackURL else { return }
+            let saved = library.saved(ready.station.id)?.station
+            let name = ready.title ?? ready.station.name ?? saved?.name ?? String(localized: "Recording")
+            let subtitle = [ready.station.name ?? saved?.name, ready.start.formatted(.dateTime.weekday().day().month().hour().minute())]
+                .compactMap { $0 }.joined(separator: " · ")
+            let playable = PlayableStation(id: "asb-\(ready.id)", name: name, streamURL: url, artworkURL: saved?.faviconURL,
+                                           subtitle: subtitle, isOnDemand: true, stationID: ready.station.id)
+            currentShow = nil
+            player.play(playable)
+            playFeedback += 1
+            showNowPlaying = true
         }
     }
 }
