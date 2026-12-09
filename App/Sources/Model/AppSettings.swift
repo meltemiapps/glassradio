@@ -21,6 +21,8 @@ final class AppSettings {
     var homeRegion: String { didSet { defaults.set(homeRegion, forKey: "homeRegion") } }
     /// Default reminder lead time in minutes.
     var reminderLead: Int { didSet { defaults.set(reminderLead, forKey: "reminderLead") } }
+    /// Cloud recording through AsBroadcast. Off until the listener turns it on (nothing is sent before that).
+    var recordingEnabled: Bool { didSet { defaults.set(recordingEnabled, forKey: "recordingEnabled") } }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -32,6 +34,7 @@ final class AppSettings {
         showLatinNames = defaults.object(forKey: "showLatinNames") as? Bool ?? true
         homeRegion = defaults.string(forKey: "homeRegion") ?? ""
         reminderLead = defaults.object(forKey: "reminderLead") as? Int ?? 10
+        recordingEnabled = defaults.bool(forKey: "recordingEnabled")
     }
 
     /// The region whose popular stations open the app: the setting, else the device's region, else none (worldwide).
@@ -45,6 +48,8 @@ final class AppSettings {
 enum FeatureFlags {
     /// On-device live transcription of the stream (SpeechAnalyzer). Off: see DECISIONS.md.
     static let liveTranscription = false
+    /// Cloud recording through AsBroadcast, paid for with minute packs. Still opt-in per listener: see DECISIONS.md.
+    static let recording = true
     /// CarPlay audio. Needs an entitlement Apple grants on request: see NEEDS_HUMAN.md.
     #if CARPLAY
     static let carPlay = true

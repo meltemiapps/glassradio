@@ -61,3 +61,19 @@ Newest last. Each entry: what, why.
     focused (`TVGlassStyle`); the main action fills with the accent colour. Select plays a station in place; press and hold
     for Save and the station page; the Siri Remote's Play/Pause button works on every screen. Now Playing is a full-screen cover, not a tab: a sixth
     tab doesn't fit the tvOS tab bar and cut off Search. UI tests in `TVUITests` drive it with the Siri Remote.
+19. **Cloud recording through AsBroadcast, opt-in.** Recording a stream needs a server that is on when the phone isn't, so
+    Glass Radio uses AsBroadcast's app API (`Packages/RecordingKit`, `App/Sources/Services/RecordingService.swift`). It is
+    off until the listener turns it on (Settings or the Record button), and nothing is sent before then.
+    - **No account and no API key in the app** (it is open source, so a key would be public). The app sends Apple's signed
+      App Transaction (`AppTransaction.shared.jwsRepresentation`); AsBroadcast checks Apple's signature and the bundle ID,
+      and returns a 7-day token for one anonymous user, `apple:<appTransactionId>`, the same for that Apple Account on every
+      device. The token lives in memory only. Xcode-signed builds can't sign in (Apple doesn't sign them): test with TestFlight.
+    - **Paid with consumable minute packs** (`MinutePack`: 3, 10 and 30 hours), bought with `appAccountToken` set to the
+      token AsBroadcast gives, so a purchase can only be credited to that listener. Every verified transaction is sent to
+      AsBroadcast, which checks it with Apple and credits it once; the app finishes the transaction only after that, so an
+      interrupted delivery is retried from `Transaction.unfinished`. Refunds are taken back through App Store Server
+      Notifications on AsBroadcast's side.
+    - **Not on Apple TV** for now (no Record UI on TV; `#if !os(tvOS)`). **HLS stations can't be recorded** (AsBroadcast
+      records Icecast/Shoutcast streams), so the Record button is hidden for them.
+    - The App Store privacy label changes from "Data Not Collected" to User ID, Purchase History and Other Usage Data, for
+      app functionality only, no tracking (PRIVACY.md).

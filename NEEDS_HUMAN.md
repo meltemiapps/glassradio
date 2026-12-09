@@ -2,6 +2,24 @@
 
 Things only you can do. Everything else is done or feature-flagged.
 
+0. **Recording (AsBroadcast), before it ships.** The code is on branch `asbroadcast-recording`; `FeatureFlags.recording`
+   turns the whole feature off if needed.
+   - **Build and test on the Mac.** It was written on Linux without Xcode, so it has never been compiled. Run
+     `xcodegen generate`, then `scripts/test.sh`, fix anything the compiler finds, and run `scripts/sync_strings.py` to check the
+     String Catalog.
+   - **App Store Connect › In-App Purchases:** create three **consumables** with exactly these product IDs:
+     `com.meltemiapps.glassradio.rec.3h` (3 hours, suggested £0.99), `com.meltemiapps.glassradio.rec.10h` (10 hours, £2.49)
+     and `com.meltemiapps.glassradio.rec.30h` (30 hours, £5.99), each with a display name and description in en-GB, el and
+     es-MX. AsBroadcast already credits 180 / 600 / 1800 minutes for them.
+   - **App Store Connect › App Information › App Store Server Notifications (Version 2):** set the Production and Sandbox
+     URLs to `https://dashboard.asbroadcast.co.uk/v1/app/stores/apple/01M9EDHSR8TEY656G354FY0MTT` (refunds take minutes back).
+   - **Test with TestFlight**, not an Xcode build: AsBroadcast only accepts App Transactions signed by Apple (TestFlight or
+     the App Store), and sandbox purchases are accepted while AsBroadcast has test purchases switched on for Glass Radio.
+   - **App privacy label:** change from "Data Not Collected" to User ID, Purchase History and Other Usage Data (linked to
+     the user, not used for tracking, App Functionality). See PRIVACY.md. Update the privacy page on meltemiapps.co.uk.
+   - **Rights:** decide and record the basis for recording broadcasts for users (licences / broadcaster permission, which
+     countries), and fill in the placeholder in `release/APP_REVIEW_NOTES.md` section 5.
+
 1. **App Store Connect API key (optional but recommended).** CONFIG had placeholders and no `.p8` exists on this Mac.
    Builds were signed and uploaded through the Xcode account signed in on this Mac instead.
    To let scripts check processing and manage TestFlight groups: App Store Connect › Users and Access › Integrations ›

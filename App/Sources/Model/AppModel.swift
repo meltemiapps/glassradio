@@ -29,6 +29,7 @@ final class AppModel {
     let library: LibraryStore
     #if !os(tvOS)
     let reminders: ReminderService
+    let recording: RecordingService
     #endif
     let isSampleMode: Bool
 
@@ -91,6 +92,7 @@ final class AppModel {
         library = LibraryStore(context: container.mainContext)
         #if !os(tvOS)
         reminders = ReminderService()
+        recording = RecordingService(settings: settings)
         #endif
 
         player = RadioPlayer()
