@@ -61,12 +61,21 @@ Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); decision
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Station data comes from Radio Browser (community-run, public domain data). Town names for
+Copyright (C) 2026 Meltemi Apps.
+
+Glass Radio is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see [LICENSE](LICENSE) for
+the full text. In short: you may study, change and share the code, but anything you distribute that is based on it
+must also be released under the GPL with its source code.
+
+Station data comes from Radio Browser (community-run, public domain data). Town names for
 Near Me come from [GeoNames](https://www.geonames.org) under CC BY 4.0. See [DEPENDENCIES.md](DEPENDENCIES.md).
 
-The MIT licence covers the source code. The "Glass Radio" name, the app icon and the App Store screenshots and
+The GPL covers the source code. The "Glass Radio" name, the app icon and the App Store screenshots and
 artwork are Meltemi Apps brand assets and are not covered by it: if you publish your own build, please give it a
 different name and icon.
 
-Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem privately, see
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). By contributing you also allow Meltemi Apps to
+distribute your contribution in the official Glass Radio apps on the App Store. To report a security problem privately, see
 [SECURITY.md](SECURITY.md).

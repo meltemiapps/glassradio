@@ -119,7 +119,7 @@ struct PrivacyView: View {
                 privacyItem("Stations", "Audio, feeds and schedules come straight from each station's own servers, like opening a web page.")
                 privacyItem("Location", "Near Me asks once, only when you tap it, for an approximate location. It is matched to a town on this device; only the town, region and country names are used to search.")
                 privacyItem("Calendar and alarms", "Calendar access is write-only: Glass Radio can add shows but never read your calendar.")
-                Text("Glass Radio is open source under the MIT licence.").font(.footnote).foregroundStyle(theme.secondaryText)
+                Text("Glass Radio is free, open-source software under the GNU GPL, version 3 or later.").font(.footnote).foregroundStyle(theme.secondaryText)
             }
             .padding()
             .frame(maxWidth: 700, alignment: .leading)
@@ -147,7 +147,7 @@ struct AboutView: View {
         Form {
             Section {
                 LabeledContent("Version", value: version)
-                LabeledContent("Licence", value: "MIT")
+                LabeledContent("Licence", value: "GPL-3.0")
                 if let url = URL(string: "https://meltemiapps.co.uk/glassradio") { Link("Website", destination: url) }
                 if let url = URL(string: "mailto:support@meltemiapps.co.uk") { Link("Support", destination: url) }
             }

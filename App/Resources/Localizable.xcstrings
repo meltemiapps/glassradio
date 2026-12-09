@@ -1553,18 +1553,18 @@
         }
       }
     },
-    "Glass Radio is open source under the MIT licence.": {
+    "Glass Radio is free, open-source software under the GNU GPL, version 3 or later.": {
       "localizations": {
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το Glass Radio είναι ανοιχτού κώδικα με την άδεια MIT."
+            "value": "Το Glass Radio είναι ελεύθερο λογισμικό ανοιχτού κώδικα με την άδεια GNU GPL, έκδοση 3 ή νεότερη."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glass Radio es de código abierto bajo la licencia MIT."
+            "value": "Glass Radio es software libre de código abierto bajo la licencia GNU GPL, versión 3 o posterior."
           }
         }
       }

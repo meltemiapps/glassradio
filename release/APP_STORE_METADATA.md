@@ -38,7 +38,7 @@ KNOW YOUR STATION
 PRIVATE BY DESIGN
 No account, no ads, no analytics, no tracking. iCloud sync is optional and off unless you turn it on.
 
-Station listings come from Radio Browser, a free community directory. Glass Radio is open source under the MIT licence.
+Station listings come from Radio Browser, a free community directory. Glass Radio is free, open-source software under the GNU GPL, version 3 or later.
 
 **Keywords** (100): radio,internet radio,FM,stations,live,music,news,talk,world radio,streaming,alarm,podcast,greek,AM
 
@@ -76,7 +76,7 @@ Station listings come from Radio Browser, a free community directory. Glass Radi
 ΙΔΙΩΤΙΚΟΤΗΤΑ ΑΠΟ ΤΗ ΣΧΕΔΙΑΣΗ
 Χωρίς λογαριασμό, διαφημίσεις, στατιστικά ή παρακολούθηση. Ο συγχρονισμός iCloud είναι προαιρετικός και ανενεργός.
 
-Οι σταθμοί προέρχονται από το Radio Browser, έναν δωρεάν κοινοτικό κατάλογο. Ανοιχτός κώδικας με άδεια MIT.
+Οι σταθμοί προέρχονται από το Radio Browser, έναν δωρεάν κοινοτικό κατάλογο. Ανοιχτός κώδικας με άδεια GNU GPL v3.
 
 **Keywords**: ραδιόφωνο,σταθμοί,FM,ζωντανά,μουσική,ειδήσεις,ελληνικό ραδιόφωνο,ξυπνητήρι,podcast,radio,ομογένεια
 
@@ -114,7 +114,7 @@ CONOCE TU ESTACIÓN
 PRIVADA DESDE EL DISEÑO
 Sin cuenta, sin anuncios, sin analíticas, sin rastreo. La sincronización con iCloud es opcional y está desactivada.
 
-Las estaciones provienen de Radio Browser, un directorio comunitario gratuito. Código abierto con licencia MIT.
+Las estaciones provienen de Radio Browser, un directorio comunitario gratuito. Código abierto con licencia GNU GPL v3.
 
 **Keywords**: radio,estaciones,FM,en vivo,música,noticias,radio mexicana,alarma,podcast,radio en línea,AM
 
