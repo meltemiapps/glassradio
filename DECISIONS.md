@@ -10,7 +10,7 @@ Newest last. Each entry: what, why.
    `#A6B7C3`, solid surface `#16263A`. All colours live in `DesignSystem.Theme`, so a switch to the sapphire tokens is a one-file
    change. The brief's sapphire values are kept as `Theme.sapphire*` constants, unused, for that purpose.
 3. **Signing without the App Store Connect API key.** CONFIG had placeholders for Team ID, Key ID, Issuer ID and key path, and no
-   `.p8` exists on this Mac. Team ID `YOUR_TEAM_ID` comes from Akroasi's git-ignored `Config/Local.xcconfig` (the user's own team).
+   `.p8` exists on this Mac. The Team ID comes from the git-ignored `Config/Local.xcconfig` (see `Config/Local.xcconfig.example`).
    Archive and upload use the Xcode account that is signed in on this Mac (`-allowProvisioningUpdates`, no `-authenticationKey*`),
    the same way Akroasi shipped. Steps that need the API (processing status, internal group) are in NEEDS_HUMAN.md.
 4. **Project generation:** XcodeGen (`project.yml`), as in Akroasi. The `.xcodeproj` is generated and git-ignored.

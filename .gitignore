@@ -21,3 +21,6 @@ release/review-video/*.mp4
 # QA screenshots (large; kept on disk only)
 qa/screenshots/
 release/review-video/parts/
+
+# App Store screenshots (brand assets, kept locally)
+release/SCREENSHOTS/

@@ -63,3 +63,10 @@ Architecture notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); decision
 
 MIT, see [LICENSE](LICENSE). Station data comes from Radio Browser (community-run, public domain data). Town names for
 Near Me come from [GeoNames](https://www.geonames.org) under CC BY 4.0. See [DEPENDENCIES.md](DEPENDENCIES.md).
+
+The MIT licence covers the source code. The "Glass Radio" name, the app icon and the App Store screenshots and
+artwork are Meltemi Apps brand assets and are not covered by it: if you publish your own build, please give it a
+different name and icon.
+
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem privately, see
+[SECURITY.md](SECURITY.md).

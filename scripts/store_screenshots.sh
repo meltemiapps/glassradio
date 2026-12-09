@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Copies the App Store set from qa/screenshots into release/SCREENSHOTS/<device>/<lang>/ (Aegean look, fictional data).
+# The output folder is git-ignored: the store screenshots are brand assets and are not published in this repository.
 cd "$(dirname "$0")/.."
 typeset -A dirs; dirs=(ios iPhone-6.3 ipad iPad-13 mac Mac)
 order=(discover nowplaying favourites station schedule search settings)
