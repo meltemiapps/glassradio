@@ -17,3 +17,6 @@ xcuserdata/
 
 # Review video renders (large; kept on disk only)
 release/review-video/*.mp4
+
+# QA screenshots (large; kept on disk only)
+qa/screenshots/
