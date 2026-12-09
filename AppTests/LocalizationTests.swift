@@ -7,7 +7,8 @@ import Testing
 struct LocalizationTests {
     static let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     static let catalogs = ["App/Resources/Localizable.xcstrings", "App/Resources/AppShortcuts.xcstrings",
-                           "App/Resources/InfoPlist.xcstrings", "Widgets/Resources/Localizable.xcstrings"]
+                           "App/Resources/InfoPlist.xcstrings", "Widgets/Resources/Localizable.xcstrings",
+                           "TV/Resources/Localizable.xcstrings"]
 
     static func specifiers(_ s: String) -> [String] {
         let regex = /%(\d+\$)?(lld|ld|d|@|f|\.\d+f)|\$\{[A-Za-z]+\}/

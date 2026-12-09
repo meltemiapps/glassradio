@@ -148,7 +148,11 @@ public extension View {
 
     /// The skin's backdrop behind a scrolling screen, form or sheet.
     func skinBackdrop(tint: Color? = nil) -> some View {
+        #if os(tvOS)
+        background(SkinBackground(tint: tint).ignoresSafeArea())
+        #else
         scrollContentBackground(.hidden).background(SkinBackground(tint: tint).ignoresSafeArea())
+        #endif
     }
 
     /// Glass for floating controls only (mini player, transport, pills). The system glass turns solid by itself

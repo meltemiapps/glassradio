@@ -1,5 +1,14 @@
 # Changelog
 
+## Next (unreleased)
+
+- **Apple TV.** A tvOS app in the same App Store record (same bundle ID): Discover shelves, Browse by country, region or
+  town, language and genre, Favourites and your categories, Search (keyboard, dictation or iPhone keyboard), a full-screen
+  Now Playing with sleep timer, station pages with shows, people and contacts, and recorded shows with chapters,
+  transcripts and credits. Blue Liquid Glass look with focus lift for the Siri Remote; Play/Pause works on every screen.
+  iCloud sync is on by default on Apple TV when the TV is signed in to iCloud. Not on TV: Near Me, reminders, alarms,
+  calendar, widgets, Live Activity, sharing and editing.
+
 ## 1.0.0 (9 December 2026)
 
 Build 202612090345. iPhone and iPad: approved and released on the App Store on 9 December 2026

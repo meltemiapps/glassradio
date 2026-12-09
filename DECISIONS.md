@@ -46,3 +46,17 @@ Newest last. Each entry: what, why.
     already cover in-car use through the phone's Now Playing.
 15. **Station logos load only over HTTPS.** App Transport Security allows plain HTTP for stream audio (`NSAllowsArbitraryLoadsInMedia`) but not images. Logo
     URLs are upgraded from http to https; when a site has no HTTPS the monogram shows instead. No ATS exceptions added.
+16. **Apple TV is its own target with its own screens, sharing everything else.** `GlassRadioTV` compiles the app's model
+    (`App/Sources/Model`), artwork, feed and show-playback services and the five packages, plus TV-only views in `TV/Sources`.
+    The iPhone/iPad/Mac views were not reused: they are built for touch and pointer, and TV needs focus, 10-foot type and
+    shelves. Same bundle ID as the app, so it joins the existing App Store record as a universal purchase. Left out on TV:
+    Near Me (no useful location on Apple TV), reminders, alarms and calendar (tvOS notifications can't show alerts; no
+    EventKit or AlarmKit), widgets, Live Activity, Handoff, sharing, and editing profiles, schedules or categories (typing
+    on TV is slow; do it on another device and sync). Contacts and social links show as text because Apple TV has no browser.
+17. **iCloud sync is on by default on Apple TV** (when the TV is signed in to iCloud), unlike iPhone, iPad and Mac where it
+    is off by default. Apple TV may purge an app's local storage, and the main way to get favourites onto a TV is from
+    another device. The data goes only to the listener's own private iCloud database; nothing reaches Meltemi Apps. The
+    listener can turn it off in Settings.
+18. **TV focus look.** Tiles and buttons are clear Liquid Glass that lift 8%, cast a shadow and take the accent tint when
+    focused (`TVGlassStyle`); the main action fills with the accent colour. Select plays a station in place; press and hold
+    for Save and the station page; the Siri Remote's Play/Pause button works on every screen.

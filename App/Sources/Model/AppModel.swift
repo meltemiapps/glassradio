@@ -27,7 +27,9 @@ final class AppModel {
     let player: RadioPlayer
     let container: ModelContainer
     let library: LibraryStore
+    #if !os(tvOS)
     let reminders: ReminderService
+    #endif
     let isSampleMode: Bool
 
     // Directory lists, loaded once and cached on device by the client.
@@ -87,7 +89,9 @@ final class AppModel {
             fatalError("SwiftData could not create even an in-memory store")
         }
         library = LibraryStore(context: container.mainContext)
+        #if !os(tvOS)
         reminders = ReminderService()
+        #endif
 
         player = RadioPlayer()
         player.bufferSeconds = settings.bufferSeconds
@@ -107,9 +111,11 @@ final class AppModel {
         #if os(iOS)
         liveActivity = LiveActivityController()
         #endif
+        #if !os(tvOS)
         reminders.onPlayRequest = { [weak self] id in self?.handle(.play(id)) }
         AppModelProvider.model = self
         WidgetBridge.update(model: self)
+        #endif
         #if DEBUG
         applyLaunchScene(UserDefaults.standard.string(forKey: "GRScene"))
         #endif
@@ -202,14 +208,18 @@ final class AppModel {
     }
 
     private func playerChanged() {
+        #if !os(tvOS)
         WidgetBridge.update(model: self)
+        #endif
         #if os(iOS)
         liveActivity?.update(model: self)
         #endif
     }
 
     private func libraryChanged() {
+        #if !os(tvOS)
         WidgetBridge.update(model: self)
+        #endif
     }
 
     // MARK: Library actions
@@ -221,7 +231,9 @@ final class AppModel {
         saveFeedback += 1
         if result.isFavourite {
             show(String(localized: "Saved to Favourites"), undo: nil)
+            #if !os(tvOS)
             Task { await ArtworkCache.shared.storeWidgetIcon(for: station) }
+            #endif
         } else {
             show(String(localized: "Removed from Favourites"), undo: result.undo)
         }
@@ -239,7 +251,9 @@ final class AppModel {
     func performUndo(_ undo: LibraryUndo) {
         library.undo(undo)
         withAnimation(.snappy) { toast = nil }
+        #if !os(tvOS)
         Task { await reminders.reschedule(shows: library.allShows()) }
+        #endif
     }
 
     // MARK: Deep links

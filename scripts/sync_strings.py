@@ -3,7 +3,7 @@
 
 Keeps every existing translation, adds new keys, marks keys that are no longer in the code as stale, and merges
 translations from build/l10n/translations.json when present. Run after a Debug build:
-    scripts/build.sh ios && scripts/sync_strings.py
+    scripts/build.sh ios tv && scripts/sync_strings.py
 """
 import glob, json, os, sys
 from collections import defaultdict
@@ -21,13 +21,14 @@ CATALOGS = {
     "app/AppShortcuts": "App/Resources/AppShortcuts.xcstrings",
     "app/InfoPlist": "App/Resources/InfoPlist.xcstrings",
     "widgets/Localizable": "Widgets/Resources/Localizable.xcstrings",
+    "tv/Localizable": "TV/Resources/Localizable.xcstrings",
 }
 
 def extracted():
     keys = defaultdict(set)
     for f in glob.glob(os.path.join(ROOT, "build/DerivedData/Build/Intermediates.noindex/**/Debug*/**/*.stringsdata"), recursive=True):
         d = json.load(open(f, encoding="utf-8"))
-        target = "widgets" if "/GlassRadioWidgets.build/" in f else "app"
+        target = "widgets" if "/GlassRadioWidgets.build/" in f else "tv" if "/GlassRadioTV.build/" in f else "app"
         for table, items in d.get("tables", {}).items():
             for it in items:
                 keys[f"{target}/{table}"].add(it["key"])
@@ -40,6 +41,13 @@ def main():
         sys.exit("Too few extracted strings: build the app (Debug) first.")
     tpath = os.path.join(ROOT, "build/l10n/translations.json")
     incoming = json.load(open(tpath, encoding="utf-8")) if os.path.exists(tpath) else {}
+    # The Apple TV app shares many strings with the app: reuse the app's translations for them.
+    app_cat = json.load(open(os.path.join(ROOT, CATALOGS["app/Localizable"]), encoding="utf-8"))["strings"]
+    for k in keys.get("tv/Localizable", ()):
+        for lang in LANGS:
+            v = app_cat.get(k, {}).get("localizations", {}).get(lang, {}).get("stringUnit", {}).get("value")
+            if v:
+                incoming.setdefault("tv/Localizable", {}).setdefault(k, {}).setdefault(lang, v)
     for group, rel in CATALOGS.items():
         path = os.path.join(ROOT, rel)
         cat = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"sourceLanguage": "en", "strings": {}, "version": "1.0"}

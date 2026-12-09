@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds Glass Radio for the iOS Simulator and macOS (Debug unless CONFIG=Release). Logs in build/logs.
+# Builds Glass Radio for the iOS Simulator, macOS and (with `tv`) the tvOS Simulator (Debug unless CONFIG=Release). Logs in build/logs.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
@@ -11,7 +11,8 @@ overall=0
 run() {
   local name=$1 destination=$2
   local log="build/logs/build-$name-$CONFIG.log"
-  xcodebuild build -project GlassRadio.xcodeproj -scheme "Glass Radio" -configuration "$CONFIG" \
+  local scheme="Glass Radio"; [[ $name == tv ]] && scheme="Glass Radio TV"
+  xcodebuild build -project GlassRadio.xcodeproj -scheme "$scheme" -configuration "$CONFIG" \
     -destination "$destination" -derivedDataPath "$ROOT/build/DerivedData" \
     -clonedSourcePackagesDirPath "$ROOT/build/SourcePackages" \
     $([[ $name == mac ]] && echo -allowProvisioningUpdates) CODE_SIGNING_ALLOWED=$([[ $name == mac ]] && echo YES || echo NO) > "$log" 2>&1
@@ -26,6 +27,7 @@ for t in $targets; do
   case $t in
     ios) run ios 'generic/platform=iOS Simulator' ;;
     mac) run mac 'platform=macOS' ;;
+    tv) run tv 'generic/platform=tvOS Simulator' ;;
   esac
 done
 exit $overall

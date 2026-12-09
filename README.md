@@ -1,6 +1,6 @@
 # Glass Radio
 
-Internet radio for iPhone, iPad and Mac. Find any of the 50,000 stations in the community
+Internet radio for iPhone, iPad, Mac and Apple TV. Find any of the 50,000 stations in the community
 [Radio Browser](https://www.radio-browser.info) directory, save the ones you love, see what's on, and wake up to them.
 
 - **Find**: search everything at once (stations, countries, regions, languages, genres); browse by country, region,
@@ -23,11 +23,12 @@ Available in English (U.K.), Greek and Spanish (Mexico).
 - **iPhone and iPad:** 1.0.0 (build 202612090345) approved by App Review and released on 9 December 2026.
   [Glass Radio on the App Store](https://apps.apple.com/app/glass-radio/id6844295223).
 - **Mac:** 1.0.0 (build 202612090345) submitted on 9 December 2026, waiting for review.
+- **Apple TV:** in development for the next version (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
 
 ## Build
 
-Requirements: Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen). Deployment targets: iOS, iPadOS and
-macOS 26.
+Requirements: Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen). Deployment targets: iOS, iPadOS,
+macOS and tvOS 26.
 
 ```sh
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # put your Team ID in it (git-ignored)
@@ -35,7 +36,7 @@ xcodegen generate
 open GlassRadio.xcodeproj
 ```
 
-`scripts/build.sh` builds both platforms from the command line; `scripts/test.sh` runs every test suite. Everything the build
+`scripts/build.sh` builds iOS and macOS from the command line (`scripts/build.sh tv` for Apple TV); `scripts/test.sh` runs every test suite. Everything the build
 writes goes in `build/`.
 
 ### Running without the network

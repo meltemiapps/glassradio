@@ -1,5 +1,7 @@
 import Foundation
+#if !os(tvOS)
 import EventKit
+#endif
 import FeedKit
 import RadioBrowserKit
 import StreamKit
@@ -54,6 +56,7 @@ extension Optional {
     }
 }
 
+#if !os(tvOS)
 /// Adds shows to the listener's calendar with write-only access (Glass Radio can never read the calendar).
 enum CalendarService {
     static func add(slot: WeeklySlot, stationName: String, url: URL) async -> Bool {
@@ -78,3 +81,4 @@ enum CalendarService {
         }
     }
 }
+#endif
