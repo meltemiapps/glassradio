@@ -191,6 +191,23 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: com.meltemiapps.glassradio
             CFBundleURLSchemes: [glassradio]
+  GlassRadioTVUITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    sources: [TVUITests]
+    dependencies:
+      - target: GlassRadioTV
+    settings:
+      base:
+        PRODUCT_NAME: GlassRadioTVUITests
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tvuitests
+        TEST_TARGET_NAME: GlassRadioTV
+        SDKROOT: appletvos
+        SUPPORTED_PLATFORMS: appletvos appletvsimulator
+        TARGETED_DEVICE_FAMILY: "3"
+        TVOS_DEPLOYMENT_TARGET: "26.0"
+        CODE_SIGN_ENTITLEMENTS: ""
+        GENERATE_INFOPLIST_FILE: YES
   GlassRadioTests:
     type: bundle.unit-test
     supportedDestinations: [iOS, macOS]
@@ -244,6 +261,11 @@ schemes:
     build:
       targets:
         GlassRadioTV: all
+        GlassRadioTVUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - GlassRadioTVUITests
     run:
       config: Debug
     archive:

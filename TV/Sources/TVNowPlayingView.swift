@@ -11,7 +11,7 @@ struct TVNowPlayingView: View {
     @Environment(TVRouter.self) private var router
     @Environment(\.theme) private var theme
     @Namespace private var glass
-    @Namespace private var focus
+    @FocusState private var playFocused: Bool
 
     var body: some View {
         ZStack {
@@ -20,7 +20,7 @@ struct TVNowPlayingView: View {
                 content(station)
             } else {
                 StateMessage(symbol: "radio", title: Text("Nothing playing"), message: Text("Pick a station to start listening."),
-                             actionTitle: Text("Discover")) { router.tab = .discover }
+                             actionTitle: Text("Discover")) { model.showNowPlaying = false; router.tab = .discover }
             }
         }
     }
@@ -32,9 +32,12 @@ struct TVNowPlayingView: View {
 
             VStack(alignment: .leading, spacing: 28) {
                 HStack(spacing: 18) {
-                    if model.player.state == .playing { LiveBadge("LIVE").scaleEffect(1.4).padding(.leading, 8) }
-                    Text(model.player.state.statusText).font(.headline).foregroundStyle(theme.secondaryText)
-                        .accessibilityIdentifier("nowplaying-status")
+                    if model.player.state == .playing, model.currentShow == nil {
+                        LiveBadge("LIVE").scaleEffect(1.4).padding(.leading, 8)
+                    } else {
+                        Text(model.player.state.statusText).font(.headline).foregroundStyle(theme.secondaryText)
+                            .accessibilityIdentifier("nowplaying-status")
+                    }
                 }
                 Text(station.name).font(.largeTitle.weight(.bold)).lineLimit(2)
                     .accessibilityIdentifier("nowplaying-station")
@@ -93,7 +96,7 @@ struct TVNowPlayingView: View {
                 .glassEffectID("play", in: glass)
                 .accessibilityLabel(model.player.state.isActive ? Text("Pause") : Text("Play"))
                 .accessibilityIdentifier("nowplaying-play")
-                .prefersDefaultFocus(true, in: focus)
+                .focused($playFocused)
 
                 Button { model.player.onNext?() } label: {
                     Image(systemName: "forward.fill").font(.title2).frame(width: 100, height: 100)
@@ -116,7 +119,7 @@ struct TVNowPlayingView: View {
                 TVSleepTimerMenu()
 
                 if let directory {
-                    Button { router.open(.station(directory)) } label: {
+                    Button { model.showNowPlaying = false; router.open(.station(directory)) } label: {
                         Image(systemName: "info.circle").font(.title2).frame(width: 100, height: 100)
                     }
                     .buttonStyle(.tvCircle)
@@ -124,8 +127,8 @@ struct TVNowPlayingView: View {
                 }
             }
         }
-        .focusScope(focus)
         .focusSection()
+        .defaultFocus($playFocused, true)
     }
 }
 

@@ -59,4 +59,5 @@ Newest last. Each entry: what, why.
     listener can turn it off in Settings.
 18. **TV focus look.** Tiles and buttons are clear Liquid Glass that lift 8%, cast a shadow and take the accent tint when
     focused (`TVGlassStyle`); the main action fills with the accent colour. Select plays a station in place; press and hold
-    for Save and the station page; the Siri Remote's Play/Pause button works on every screen.
+    for Save and the station page; the Siri Remote's Play/Pause button works on every screen. Now Playing is a full-screen cover, not a tab: a sixth
+    tab doesn't fit the tvOS tab bar and cut off Search. UI tests in `TVUITests` drive it with the Siri Remote.

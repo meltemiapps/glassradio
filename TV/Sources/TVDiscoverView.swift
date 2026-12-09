@@ -17,10 +17,12 @@ struct TVDiscoverView: View {
     @State private var genres: [DirectoryFacet] = []
     @State private var loading = true
     @State private var fromCache = false
+    @State private var failed = false
+    @State private var usingWorldwide = false
 
     private var regionCode: String? { model.settings.effectiveRegion }
     private var regionName: String {
-        guard let code = regionCode else { return String(localized: "the world") }
+        guard let code = regionCode, !usingWorldwide else { return String(localized: "the world") }
         return model.countryName(for: code)
     }
     /// The listener's language as the directory names it, when it isn't English (English is everywhere already).
@@ -50,8 +52,8 @@ struct TVDiscoverView: View {
                 TVLoadingShelf()
             } else if !popular.isEmpty {
                 StationShelf(title: Text("Popular in \(regionName)"), stations: popular,
-                             seeAll: regionCode.map { code in .country(DirectoryFacet(name: model.countries.first { $0.code == code }?.name ?? code, code: code, stationCount: 0)) })
-            } else if !loading {
+                             seeAll: usingWorldwide ? nil : regionCode.map { code in .country(DirectoryFacet(name: model.countries.first { $0.code == code }?.name ?? code, code: code, stationCount: 0)) })
+            } else if failed {
                 StateMessage(symbol: "antenna.radiowaves.left.and.right.slash", title: Text("Can't reach the station directory"),
                              message: Text("Check your connection and try again."), actionTitle: Text("Try again")) {
                     Task { await load() }
@@ -95,11 +97,18 @@ struct TVDiscoverView: View {
         async let g = try? client.tags(limit: 40)
         async let l: Fetched<[Station]>? = language == nil ? nil : (try? client.search(StationQuery(language: language, order: .clickCount, limit: 24)))
         let (pop, trend, tags, lang) = await (p, t, g, l)
-        popular = pop?.value ?? []
+        var popularResult = pop
+        // Nothing listed for this region: show the world's most popular instead of an empty shelf.
+        if let found = pop, found.value.isEmpty, region != nil {
+            popularResult = try? await client.popular(countryCode: nil, limit: 24)
+            usingWorldwide = true
+        }
+        popular = popularResult?.value ?? []
+        failed = popularResult == nil
         trending = (trend?.value ?? []).filter { s in !popular.contains { $0.id == s.id } }
         inLanguage = lang?.value ?? []
         genres = (tags?.value ?? []).filter { $0.stationCount > 0 && $0.name.count > 2 }
-        fromCache = pop?.isFromCache ?? false
+        fromCache = popularResult?.isFromCache ?? false
         loading = false
     }
 }
@@ -116,8 +125,11 @@ struct NowPlayingHero: View {
                 StationArtwork(name: station.name, url: station.artworkURL, size: 200, cornerRadius: 28)
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 14) {
-                        if model.player.state == .playing { LiveBadge("LIVE") }
-                        Text(model.player.state.statusText).font(.callout).foregroundStyle(theme.secondaryText)
+                        if model.player.state == .playing {
+                            LiveBadge("LIVE")
+                        } else {
+                            Text(model.player.state.statusText).font(.callout).foregroundStyle(theme.secondaryText)
+                        }
                     }
                     Text(station.name).font(.title2.weight(.bold)).lineLimit(1)
                     if let track = model.player.track {
@@ -137,7 +149,7 @@ struct NowPlayingHero: View {
                         .accessibilityLabel(model.player.state.isActive ? Text("Pause") : Text("Play"))
                         .accessibilityIdentifier("hero-play")
 
-                        Button { router.tab = .nowPlaying } label: {
+                        Button { model.showNowPlaying = true } label: {
                             Label("Now Playing", systemImage: "rectangle.expand.vertical")
                                 .font(.headline).padding(.horizontal, 32).frame(height: 96)
                         }

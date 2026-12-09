@@ -37,7 +37,7 @@ struct GlassRadioTVApp: App {
 }
 
 enum TVTab: String, Hashable {
-    case nowPlaying, discover, browse, favourites, search, settings
+    case discover, browse, favourites, search, settings
 }
 
 /// Screens pushed inside a tab.
@@ -64,7 +64,7 @@ final class TVRouter {
     }
 
     func open(_ route: TVRoute) {
-        if tab == .nowPlaying || tab == .settings { tab = .discover }
+        if tab == .settings { tab = .discover }
         paths[tab, default: []].append(route)
     }
 }
@@ -76,12 +76,8 @@ struct TVRootView: View {
 
     var body: some View {
         @Bindable var router = router
+        @Bindable var model = model
         TabView(selection: $router.tab) {
-            if model.player.station != nil {
-                Tab("Now Playing", systemImage: "dot.radiowaves.left.and.right", value: TVTab.nowPlaying) {
-                    TVNowPlayingView()
-                }
-            }
             Tab("Discover", systemImage: "sparkles", value: TVTab.discover) {
                 stack(.discover) { TVDiscoverView() }
             }
@@ -107,8 +103,13 @@ struct TVRootView: View {
             router.open(.station(station))
             model.stationToOpen = nil
         }
-        .onChange(of: model.showNowPlaying) { _, show in
-            if show { router.tab = .nowPlaying; model.showNowPlaying = false }
+        // Now Playing covers the screen; the remote's Back button returns. (Not a tab: a sixth tab doesn't fit the
+        // tvOS tab bar and cuts off Search.)
+        .fullScreenCover(isPresented: $model.showNowPlaying) {
+            TVNowPlayingView()
+                .environment(model)
+                .environment(router)
+                .skinned(model.settings.skin)
         }
         .onChange(of: model.searchRequest) { _, request in
             if request != nil { router.tab = .search }
@@ -117,7 +118,7 @@ struct TVRootView: View {
         .onAppear {
             if let scene = UserDefaults.standard.string(forKey: "GRScene") {
                 switch scene {
-                case "nowplaying": router.tab = .nowPlaying
+                case "nowplaying": model.showNowPlaying = true
                 case "browse": router.tab = .browse
                 case "favourites": router.tab = .favourites
                 case "settings": router.tab = .settings
