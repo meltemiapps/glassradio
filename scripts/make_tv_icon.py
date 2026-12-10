@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Draws the Apple TV app icon (two parallax layers) and Top Shelf images from the same design as make_icon.py.
+"""Builds the Apple TV app icon (two parallax layers) and Top Shelf images from the app's own icon,
+App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png, so every platform shows the same art.
 
-Back layer: the Aegean backdrop, teal glow and glass disc. Front layer: the radio-wave mark on transparency, so it
-floats over the back when the icon is focused. Writes TV/Resources/Assets.xcassets/App Icon & Top Shelf Image.brandassets.
+Back layer: the icon stretched to fill the wide frame and blurred, so its blue backdrop runs edge to edge. Front
+layer: the icon itself with its edges feathered to transparency, so the glass radio floats over the back when the
+icon is focused. Writes TV/Resources/Assets.xcassets/App Icon & Top Shelf Image.brandassets.
 """
 import json, math
 from pathlib import Path
@@ -12,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "TV/Resources/Assets.xcassets"
 BRAND = OUT / "App Icon & Top Shelf Image.brandassets"
 INFO = {"author": "xcode", "version": 1}
+SOURCE = ROOT / "App/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
 top, bottom, glow, accent = (0x1A, 0x2D, 0x3C), (0x0F, 0x1A, 0x24), (0x2E, 0x5A, 0x6A), (0x5C, 0xC8, 0xC8)
 
 def lerp(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
@@ -51,6 +54,34 @@ def mark(w, h, cx=None, scale=1.0):
     d.ellipse([cx - dot, cy - dot, cx + dot, cy + dot], fill=(0xF2, 0xFA, 0xFA, 255))
     return img.resize((w, h), Image.LANCZOS)
 
+def art_back(w, h):
+    """The icon's own blue backdrop, run edge to edge: each row takes the colour of the icon's outer edges, and a soft
+    glow sits behind the radio as it does in the icon."""
+    src = Image.open(SOURCE).convert("RGB")
+    edges = Image.new("RGB", (2, src.height))
+    edges.paste(src.crop((0, 0, 24, src.height)).resize((1, src.height), Image.BOX), (0, 0))
+    edges.paste(src.crop((src.width - 24, 0, src.width, src.height)).resize((1, src.height), Image.BOX), (1, 0))
+    column = edges.resize((1, src.height), Image.BOX)
+    back = column.resize((w, h), Image.BICUBIC)
+    centre = src.crop((0, 0, src.width, src.height)).resize((1, 1), Image.BOX).getpixel((0, 0))
+    glow = Image.new("L", (w, h), 0)
+    r = h * 0.7
+    ImageDraw.Draw(glow).ellipse([w / 2 - r * 1.3, h / 2 - r, w / 2 + r * 1.3, h / 2 + r], fill=150)
+    back.paste(Image.new("RGB", (w, h), centre), mask=glow.filter(ImageFilter.GaussianBlur(h * 0.25)))
+    return back
+
+def art_front(w, h, fill=1.0):
+    """The icon at fill x height, centred on transparency, its square edges feathered away."""
+    side = round(h * fill)
+    icon = Image.open(SOURCE).convert("RGBA").resize((side, side), Image.LANCZOS)
+    mask = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([side * 0.12, side * 0.08, side * 0.88, side * 0.92], radius=side * 0.3, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(side * 0.07))
+    icon.putalpha(mask)
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.alpha_composite(icon, ((w - side) // 2, (h - side) // 2))
+    return out
+
 def imageset(path, images):
     path.mkdir(parents=True, exist_ok=True)
     entries = []
@@ -70,7 +101,7 @@ def stack(name, size, scales):
         imgs = []
         for sc in scales:
             w, h = size[0] * sc, size[1] * sc
-            imgs.append((f"{sc}x", mark(w, h) if layer == "Front" else backdrop(w, h)))
+            imgs.append((f"{sc}x", art_front(w, h) if layer == "Front" else art_back(w, h)))
         imageset(ldir / "Content.imageset", imgs)
         layers.append({"filename": f"{layer}.imagestacklayer"})
     (s / "Contents.json").write_text(json.dumps({"layers": layers, "info": INFO}, indent=2))
@@ -79,8 +110,8 @@ def shelf(name, size):
     imgs = []
     for sc in (1, 2):
         w, h = size[0] * sc, size[1] * sc
-        base = backdrop(w, h, disc=False, glow_x=0.15).convert("RGBA")
-        base.alpha_composite(mark(w, h, cx=w * 0.5, scale=0.9))
+        base = art_back(w, h).convert("RGBA")
+        base.alpha_composite(art_front(w, h))
         imgs.append((f"{sc}x", base.convert("RGB")))
     imageset(BRAND / f"{name}.imageset", imgs)
 
