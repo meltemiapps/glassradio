@@ -454,6 +454,43 @@ struct CaptionsButton: View {
 }
 
 /// What is being said on air, transcribed on this device.
+/// Which language captions listen for: the station's (automatic) or one the listener picks.
+struct CaptionLanguageMenu: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        let captions = model.captions
+        Menu {
+            Picker("Caption language", selection: Binding(
+                get: { captions.languageChoice ?? "" },
+                set: { value in
+                    captions.languageChoice = value.isEmpty ? nil : value
+                    if captions.isOn { captions.start(player: model.player, station: model.currentStation) }
+                })) {
+                Text("Station's language").tag("")
+                ForEach(LiveCaptions.menuLanguages, id: \.self) { code in
+                    Text(Self.name(code)).tag(code)
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "globe")
+                Text(captions.activeLanguage.map { Self.name($0.identifier) } ?? String(localized: "Auto"))
+            }
+            .font(.caption)
+            .foregroundStyle(theme.secondaryText)
+        }
+        .accessibilityIdentifier("captions-language")
+    }
+
+    static func name(_ identifier: String) -> String {
+        let locale = Locale(identifier: identifier)
+        guard let code = locale.language.languageCode?.identifier else { return identifier }
+        return Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? identifier
+    }
+}
+
 struct LiveCaptionsPanel: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
@@ -464,7 +501,7 @@ struct LiveCaptionsPanel: View {
             HStack {
                 Label("Live captions", systemImage: "captions.bubble").font(.headline)
                 Spacer()
-                Text("On this device").font(.caption).foregroundStyle(theme.secondaryText)
+                CaptionLanguageMenu()
             }
             switch captions.status {
             case .preparing:

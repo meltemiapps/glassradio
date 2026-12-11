@@ -30,6 +30,15 @@ final class LiveCaptions {
 
     var isOn: Bool { status != .off }
 
+    /// The language captions listen for: nil follows the station (its language, then its country, then yours).
+    var languageChoice: String? = UserDefaults.standard.string(forKey: "captionsLanguage") {
+        didSet { UserDefaults.standard.set(languageChoice, forKey: "captionsLanguage") }
+    }
+    /// The language being transcribed now, for the panel.
+    private(set) var activeLanguage: Locale?
+    /// Languages offered in the panel's menu: the app's own three.
+    static let menuLanguages = ["en-GB", "el-GR", "es-MX"]
+
     private weak var player: RadioPlayer?
     private var feed: CaptionFeed?
     private var analyzer: SpeechAnalyzer?
@@ -67,14 +76,13 @@ final class LiveCaptions {
             status = .unavailable(String(localized: "Live captions aren't available on this device."))
             return
         }
-        guard let locale = await Self.locale(for: station) else {
+        guard let engine = await Self.engine(for: station, choice: languageChoice) else {
             status = .unavailable(String(localized: "Live captions don't support this station's language yet."))
             return
         }
-        let transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [],
-                                            reportingOptions: [.volatileResults], attributeOptions: [])
+        activeLanguage = engine.locale
         do {
-            if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
+            if let request = try await AssetInventory.assetInstallationRequest(supporting: [engine.module]) {
                 try await request.downloadAndInstall()
             }
         } catch {
@@ -82,13 +90,13 @@ final class LiveCaptions {
             return
         }
         guard !Task.isCancelled,
-              let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber]) else {
+              let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [engine.module]) else {
             if !Task.isCancelled { status = .unavailable(String(localized: "Live captions aren't available on this device.")) }
             return
         }
 
         let (stream, continuation) = AsyncStream<AnalyzerInput>.makeStream(bufferingPolicy: .bufferingNewest(200))
-        let analyzer = SpeechAnalyzer(modules: [transcriber])
+        let analyzer = SpeechAnalyzer(modules: [engine.module])
         do {
             try await analyzer.start(inputSequence: stream)
         } catch {
@@ -119,19 +127,25 @@ final class LiveCaptions {
         status = .listening
 
         resultsTask = Task { [weak self] in
+            let show: @MainActor (String, Bool) -> Void = { text, isFinal in
+                guard let self else { return }
+                if isFinal {
+                    if !text.isEmpty { self.lines.append(text) }
+                    if self.lines.count > 30 { self.lines.removeFirst(self.lines.count - 30) }
+                    self.partial = ""
+                } else {
+                    self.partial = text
+                }
+            }
             do {
-                for try await result in transcriber.results {
-                    let text = String(result.text.characters).trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard let self else { return }
-                    #if DEBUG
-                    if result.isFinal { NSLog("GRCaption: %@", text) }
-                    #endif
-                    if result.isFinal {
-                        if !text.isEmpty { self.lines.append(text) }
-                        if self.lines.count > 30 { self.lines.removeFirst(self.lines.count - 30) }
-                        self.partial = ""
-                    } else {
-                        self.partial = text
+                switch engine {
+                case .speech(let transcriber, _):
+                    for try await result in transcriber.results {
+                        show(String(result.text.characters).trimmingCharacters(in: .whitespacesAndNewlines), result.isFinal)
+                    }
+                case .dictation(let transcriber, _):
+                    for try await result in transcriber.results {
+                        show(String(result.text.characters).trimmingCharacters(in: .whitespacesAndNewlines), result.isFinal)
                     }
                 }
             } catch {}
@@ -153,25 +167,89 @@ final class LiveCaptions {
         }
     }
 
-    /// The station's language if the speech model supports it, else the listener's own language.
-    private static func locale(for station: Station?) async -> Locale? {
+    /// The speech model for one language. `SpeechTranscriber` is Apple's newer model but covers fewer languages (no Greek);
+    /// `DictationTranscriber` covers the rest, Greek included.
+    enum Engine {
+        case speech(SpeechTranscriber, Locale)
+        case dictation(DictationTranscriber, Locale)
+
+        var module: any SpeechModule {
+            switch self {
+            case .speech(let module, _): module
+            case .dictation(let module, _): module
+            }
+        }
+        var locale: Locale {
+            switch self {
+            case .speech(_, let locale), .dictation(_, let locale): locale
+            }
+        }
+    }
+
+    /// The listener's choice if any; else the station's language, then its country's, then the listener's own.
+    static func engine(for station: Station?, choice: String?) async -> Engine? {
+        let speechLocales = await SpeechTranscriber.supportedLocales
+        let dictationLocales = await DictationTranscriber.supportedLocales
+        for candidate in candidates(for: station, choice: choice) {
+            if let locale = match(candidate, in: speechLocales) {
+                return .speech(SpeechTranscriber(locale: locale, transcriptionOptions: [],
+                                                 reportingOptions: [.volatileResults], attributeOptions: []), locale)
+            }
+            if let locale = match(candidate, in: dictationLocales) {
+                return .dictation(DictationTranscriber(locale: locale, contentHints: [], transcriptionOptions: [.punctuation],
+                                                       reportingOptions: [.volatileResults, .frequentFinalization],
+                                                       attributeOptions: []), locale)
+            }
+        }
+        return nil
+    }
+
+    /// Same language, preferring the same region.
+    static func match(_ wanted: Locale, in available: [Locale]) -> Locale? {
+        guard let language = wanted.language.languageCode else { return nil }
+        let sameLanguage = available.filter { $0.language.languageCode == language }
+        return sameLanguage.first { $0.region == wanted.region } ?? sameLanguage.first
+    }
+
+    static func candidates(for station: Station?, choice: String?) -> [Locale] {
+        if let choice { return [Locale(identifier: choice)] }
         var candidates: [Locale] = []
+        let country = station?.countryCode.uppercased() ?? ""
+        func region(for language: String) -> String {
+            switch (language, country) {
+            case ("el", _): "el-GR"
+            case ("es", "ES"): "es-ES"
+            case ("es", _): "es-MX"
+            case ("en", "US"): "en-US"
+            case ("en", "AU"), ("en", "CA"), ("en", "IE"), ("en", "IN"), ("en", "NZ"), ("en", "ZA"): "en-\(country)"
+            case ("en", _): "en-GB"
+            default: country.isEmpty ? language : "\(language)-\(country)"
+            }
+        }
         for code in station?.languageCodes ?? [] where !code.isEmpty {
-            candidates.append(Locale(identifier: code == "es" ? "es-MX" : code))
+            candidates.append(Locale(identifier: region(for: code.lowercased())))
         }
         for name in station?.languages ?? [] {
             switch name.lowercased() {
             case "greek", "ελληνικά": candidates.append(Locale(identifier: "el-GR"))
-            case "spanish", "español", "espanol": candidates.append(Locale(identifier: "es-MX"))
-            case "english": candidates.append(Locale(identifier: station?.countryCode == "US" ? "en-US" : "en-GB"))
+            case "spanish", "español", "espanol": candidates.append(Locale(identifier: region(for: "es")))
+            case "english": candidates.append(Locale(identifier: region(for: "en")))
             default: break
             }
         }
-        candidates.append(Locale.current)
-        for candidate in candidates {
-            if let supported = await SpeechTranscriber.supportedLocale(equivalentTo: candidate) { return supported }
+        // No language on the station: guess from its country.
+        switch country {
+        case "GR", "CY": candidates.append(Locale(identifier: "el-GR"))
+        case "MX": candidates.append(Locale(identifier: "es-MX"))
+        case "ES": candidates.append(Locale(identifier: "es-ES"))
+        case "AR", "CL", "CO", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY":
+            candidates.append(Locale(identifier: "es-MX"))
+        case "GB", "IE": candidates.append(Locale(identifier: "en-GB"))
+        case "US": candidates.append(Locale(identifier: "en-US"))
+        default: break
         }
-        return nil
+        candidates.append(Locale.current)
+        return candidates
     }
 }
 

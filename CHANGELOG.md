@@ -7,7 +7,8 @@
   more), otherwise in yours. While captions are on, the app opens a second copy of the stream to transcribe (MP3 and
   AAC from Shoutcast and Icecast, and HLS such as BBC News), so the player is never interrupted; captions can run a few
   seconds ahead of or behind what you hear. Nothing is sent anywhere; Apple downloads the speech model once. A station
-  that can't be read (encrypted HLS, for instance) says so after a few seconds.
+  that can't be read (encrypted HLS, for instance) says so after a few seconds. Greek uses Apple's dictation model, since
+  the newer speech model has no Greek yet; a menu on the captions panel picks the language when a station's is wrong.
 - **Apple Watch.** A watch app that works as a remote for the iPhone: what is playing, play and pause, previous and next
   favourite, and a list of favourites to start. WatchConnectivity between your own devices only.
 - **CarPlay (waiting for Apple).** Favourites and Recently Played lists and the Now Playing screen. Cars show it once
