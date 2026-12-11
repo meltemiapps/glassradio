@@ -1505,6 +1505,22 @@
         }
       }
     },
+    "Getting ready…": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προετοιμασία…"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando…"
+          }
+        }
+      }
+    },
     "Glass Radio": {
       "localizations": {
         "el": {
@@ -1985,6 +2001,22 @@
         }
       }
     },
+    "Listening for speech…": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμονή για ομιλία…"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando voz…"
+          }
+        }
+      }
+    },
     "Live": {
       "localizations": {
         "el": {
@@ -1997,6 +2029,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "En vivo"
+          }
+        }
+      }
+    },
+    "Live captions": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ζωντανοί υπότιτλοι"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtítulos en vivo"
+          }
+        }
+      }
+    },
+    "Live captions aren't available on this device.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι ζωντανοί υπότιτλοι δεν είναι διαθέσιμοι σε αυτή τη συσκευή."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los subtítulos en vivo no están disponibles en este dispositivo."
+          }
+        }
+      }
+    },
+    "Live captions couldn't start.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι ζωντανοί υπότιτλοι δεν μπόρεσαν να ξεκινήσουν."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron iniciar los subtítulos en vivo."
+          }
+        }
+      }
+    },
+    "Live captions don't support this station's language yet.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι ζωντανοί υπότιτλοι δεν υποστηρίζουν ακόμα τη γλώσσα αυτού του σταθμού."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los subtítulos en vivo aún no admiten el idioma de esta estación."
           }
         }
       }
@@ -2705,6 +2801,22 @@
         }
       }
     },
+    "On this device": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σε αυτή τη συσκευή"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este dispositivo"
+          }
+        }
+      }
+    },
     "Once": {
       "localizations": {
         "el": {
@@ -3313,6 +3425,22 @@
         }
       }
     },
+    "Recently Played": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πρόσφατα"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducidas recientemente"
+          }
+        }
+      }
+    },
     "Recently played": {
       "localizations": {
         "el": {
@@ -3645,6 +3773,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Primero guarda una estación; las alarmas reproducen una de tus favoritas."
+          }
+        }
+      }
+    },
+    "Save stations on your iPhone and they appear here.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποθηκεύστε σταθμούς στο iPhone σας και θα εμφανιστούν εδώ."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda estaciones en tu iPhone y aparecerán aquí."
           }
         }
       }
@@ -4497,6 +4641,22 @@
         }
       }
     },
+    "The speech model for this language couldn't be downloaded. Try again later.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ήταν δυνατή η λήψη του μοντέλου ομιλίας για αυτή τη γλώσσα. Δοκιμάστε ξανά αργότερα."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo descargar el modelo de voz para este idioma. Inténtalo más tarde."
+          }
+        }
+      }
+    },
     "The station directory": {
       "localizations": {
         "el": {
@@ -4557,6 +4717,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Este programa no indica quién participa."
+          }
+        }
+      }
+    },
+    "This station's stream format can't be captioned.": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η μορφή ροής αυτού του σταθμού δεν υποστηρίζει υπότιτλους."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El formato de transmisión de esta estación no admite subtítulos."
           }
         }
       }
@@ -4685,6 +4861,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Turn off live captions": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απενεργοποίηση ζωντανών υποτίτλων"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivar subtítulos en vivo"
+          }
+        }
+      }
+    },
+    "Turn on live captions": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενεργοποίηση ζωντανών υποτίτλων"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar subtítulos en vivo"
           }
         }
       }
