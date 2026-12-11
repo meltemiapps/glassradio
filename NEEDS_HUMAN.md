@@ -9,7 +9,7 @@ Things only you can do. Everything else is done or feature-flagged.
    `~/.appstoreconnect/private_keys/AuthKey_<KeyID>.p8`, then run `scripts/asc.py status` with
    `ASC_KEY_ID` and `ASC_ISSUER_ID` set.
 
-2. **CarPlay audio entitlement.** Request it at developer.apple.com/contact/carplay (Audio app); a ready-to-paste
+2. **CarPlay audio entitlement.** Requested 11 Dec 2026; waiting for Apple. Request it at developer.apple.com/contact/carplay (Audio app); a ready-to-paste
    request is in `release/CARPLAY_REQUEST.md`. When granted, add `com.apple.developer.carplay-audio` to
    `App/Support/GlassRadio-iOS.entitlements` and regenerate the provisioning profile (Xcode does this automatically).
    The CarPlay screens (favourites, recently played, now playing) are built since 1.1.
