@@ -48,6 +48,9 @@ Newest last. Each entry: what, why.
     Played as list tabs and pushes the system Now Playing template. The scene is declared in Info.plist; only the
     simulator build is signed with `com.apple.developer.carplay-audio` (App/Support/GlassRadio-iOS-Simulator.entitlements).
     Device builds leave it out until Apple grants it (NEEDS_HUMAN.md); then add the key to GlassRadio-iOS.entitlements.
+    Checked 11 Dec 2026: Apple has not granted `com.apple.developer.carplay-audio` to the app ID, so a signed build with
+    it fails ("not found and could not be included in profile"). Device Hub (Xcode 27) has no CarPlay for simulators
+    and the iOS 27.2 simulator's car screen stays black, so the lists are covered by `AppTests/CarPlayTests.swift`.
 14b. **Apple Watch is a remote, not a player (1.1).** Streaming on the watch would need its own audio session, network
     and battery budget for little gain; the watch controls the iPhone over WatchConnectivity instead.
 15. **Station logos load only over HTTPS.** App Transport Security allows plain HTTP for stream audio (`NSAllowsArbitraryLoadsInMedia`) but not images. Logo
