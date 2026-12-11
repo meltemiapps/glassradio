@@ -7,10 +7,11 @@ import RadioBrowserKit
 
 /// Live captions: on-device transcription of what is said on the station that is playing.
 ///
-/// The decoded stream audio is copied from the player (`RadioPlayer.setAudioTap`), converted to the format the speech
-/// model wants and fed to `SpeechAnalyzer` with a `SpeechTranscriber`. Everything runs on this device; the only network
-/// use is Apple's one-time download of the language model. Off until the listener turns captions on, and switched off
-/// again when playback stops, so it costs nothing when unused. HLS streams cannot be tapped and say so.
+/// `CaptionFeed` opens the playing stream a second time and decodes it (MP3, AAC, HLS), the audio is converted to the
+/// format the speech model wants and fed to `SpeechAnalyzer` with a `SpeechTranscriber`. Transcription runs on this
+/// device; the only extra network use is that second copy of the stream while captions are on, and Apple's one-time
+/// download of the language model. Off until the listener turns captions on, and switched off again when playback
+/// stops. Encrypted or fragmented-MP4 HLS streams can't be read and say so.
 @MainActor
 @Observable
 final class LiveCaptions {
@@ -30,6 +31,7 @@ final class LiveCaptions {
     var isOn: Bool { status != .off }
 
     private weak var player: RadioPlayer?
+    private var feed: CaptionFeed?
     private var analyzer: SpeechAnalyzer?
     private var input: AsyncStream<AnalyzerInput>.Continuation?
     private var resultsTask: Task<Void, Never>?
@@ -51,7 +53,7 @@ final class LiveCaptions {
         startTask?.cancel(); startTask = nil
         watchTask?.cancel(); watchTask = nil
         resultsTask?.cancel(); resultsTask = nil
-        player?.setAudioTap(nil)
+        feed?.stop(); feed = nil
         input?.finish(); input = nil
         if let analyzer { Task { await analyzer.cancelAndFinishNow() } }
         analyzer = nil
@@ -98,9 +100,22 @@ final class LiveCaptions {
         self.input = continuation
 
         let converter = CaptionAudioConverter(target: format)
-        player.setAudioTap { buffer in
+        // The resolved stream URL appears once the player has loaded the station.
+        var streamURL = player.currentStreamURL
+        for _ in 0..<40 where streamURL == nil {
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            streamURL = player.currentStreamURL
+        }
+        guard let streamURL else {
+            status = .unavailable(String(localized: "Live captions couldn't start."))
+            return
+        }
+        let feed = CaptionFeed(url: streamURL) { buffer in
             if let converted = converter.convert(buffer) { continuation.yield(AnalyzerInput(buffer: converted)) }
         }
+        feed.start()
+        self.feed = feed
         status = .listening
 
         resultsTask = Task { [weak self] in
@@ -122,7 +137,7 @@ final class LiveCaptions {
             } catch {}
         }
         // If no audio reaches the speech model after the stream has played for a while, say so instead of
-        // "Listening" forever (HLS before iOS 27, or a stream the system won't hand over).
+        // "Listening" forever (an encrypted stream, or a format the feed can't decode).
         watchTask = Task { [weak self] in
             var playingSeconds = 0
             for _ in 0..<60 {
@@ -130,7 +145,7 @@ final class LiveCaptions {
                 guard let self, !Task.isCancelled, self.status == .listening else { return }
                 if converter.receivedBuffers > 0 { return }
                 playingSeconds = player.state == .playing ? playingSeconds + 1 : 0
-                if playingSeconds >= 8 { break }
+                if playingSeconds >= 12 { break }
             }
             guard let self, !Task.isCancelled, self.status == .listening, converter.receivedBuffers == 0 else { return }
             self.stop()

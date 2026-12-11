@@ -21,12 +21,13 @@ Newest last. Each entry: what, why.
    27,602 places, 1 MB, CC BY 4.0, credited in About) and finds the nearest town on device. Location is requested only when
    the listener taps Near Me, at reduced accuracy (`NSLocationDefaultAccuracyReduced`), once, and not stored. The directory
    receives the town, region and country names only.
-7. **Live captions are opt-in, per listen (1.1).** An `MTAudioProcessingTap` copies the decoded stream to SpeechAnalyzer
-   only while the listener has captions on, so it costs no battery otherwise. A tap added to a stream that is already
-   playing receives nothing, so turning captions on restarts the stream once with the tap in place. An audio-mix tap on an HLS
-   item receives nothing, so HLS stations (BBC News and many public broadcasters) are read through
-   `AVPlayerItemSampleBufferOutput` (HLS-only, OS 27+) attached to the playing item, with no restart. On OS 26 those
-   stations say they can't be captioned; so does any station from which no audio arrives within 8 seconds of playing. Publisher transcripts (Podcasting 2.0 `podcast:transcript`) remain the source for recorded shows.
+7. **Live captions read their own copy of the stream (1.1).** Borrowing the player's audio failed: an audio-mix tap gets
+   nothing from HLS, and on iPhone usually nothing from Icecast streams either; `AVPlayerItemSampleBufferOutput` is HLS-only
+   and OS 27+. So `CaptionFeed` opens the resolved stream a second time while captions are on and decodes it itself:
+   `AudioFileStream` + `AVAudioConverter` for MP3/AAC, and for HLS the playlist (lowest-bandwidth or audio-only variant)
+   with the audio demultiplexed from MPEG-TS or packed-audio segments. Plain-HTTP stations go over Network.framework,
+   because App Transport Security allows plain HTTP to AVFoundation only. Cost: a second, usually small, download while
+   captions are on, and captions not exactly in step with the audio. Encrypted or fMP4 HLS is not supported.
 8. **Layout: tabs on iPhone, two-column split on iPad and Mac.** Discover, Favourites, Schedule and Search are tabs on iPhone
    (search as the system search tab, the mini player as the tab bar accessory). iPad and Mac use a sidebar with the same
    sections plus Browse shortcuts and categories, and a glass playback bar along the bottom. A three-column split was tried in
