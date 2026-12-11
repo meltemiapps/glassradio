@@ -5,7 +5,8 @@
 - **Live captions.** On iPhone, iPad and Mac, the captions button on Now Playing shows what is being said on air,
   transcribed on the device (SpeechAnalyzer) in the station's language when supported (English, Greek, Spanish and
   more), otherwise in yours. Nothing is sent anywhere; Apple downloads the speech model once. Works on Shoutcast and
-  Icecast streams; HLS streams say they can't be captioned. Turning captions on restarts the stream once.
+  Icecast streams (turning captions on restarts the stream once) and, on iOS and macOS 27 and later, on HLS streams
+  such as BBC News. A station whose audio can't be read says so after a few seconds instead of waiting forever.
 - **Apple Watch.** A watch app that works as a remote for the iPhone: what is playing, play and pause, previous and next
   favourite, and a list of favourites to start. WatchConnectivity between your own devices only.
 - **CarPlay (waiting for Apple).** Favourites and Recently Played lists and the Now Playing screen. Cars show it once

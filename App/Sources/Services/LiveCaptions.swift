@@ -121,14 +121,20 @@ final class LiveCaptions {
                 }
             } catch {}
         }
-        // HLS streams have no tappable audio track; say so once the stream has loaded.
+        // If no audio reaches the speech model after the stream has played for a while, say so instead of
+        // "Listening" forever (HLS before iOS 27, or a stream the system won't hand over).
         watchTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(6))
-            guard let self, !Task.isCancelled, self.status == .listening else { return }
-            if !player.isAudioTapAvailable, player.state == .playing {
-                self.stop()
-                self.status = .unavailable(String(localized: "This station's stream format can't be captioned."))
+            var playingSeconds = 0
+            for _ in 0..<60 {
+                try? await Task.sleep(for: .seconds(1))
+                guard let self, !Task.isCancelled, self.status == .listening else { return }
+                if converter.receivedBuffers > 0 { return }
+                playingSeconds = player.state == .playing ? playingSeconds + 1 : 0
+                if playingSeconds >= 8 { break }
             }
+            guard let self, !Task.isCancelled, self.status == .listening, converter.receivedBuffers == 0 else { return }
+            self.stop()
+            self.status = .unavailable(String(localized: "This station's stream format can't be captioned."))
         }
     }
 
@@ -162,8 +168,13 @@ nonisolated final class CaptionAudioConverter: @unchecked Sendable {
 
     init(target: AVAudioFormat) { self.target = target }
 
+    private var received = 0
+    /// How many audio buffers have arrived from the stream.
+    var receivedBuffers: Int { lock.lock(); defer { lock.unlock() }; return received }
+
     func convert(_ buffer: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
         lock.lock(); defer { lock.unlock() }
+        received += 1
         if buffer.format == target { return buffer }
         if converter == nil || converter?.inputFormat != buffer.format {
             converter = AVAudioConverter(from: buffer.format, to: target)

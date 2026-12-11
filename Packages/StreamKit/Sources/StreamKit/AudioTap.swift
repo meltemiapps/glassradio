@@ -61,3 +61,58 @@ enum AudioTap {
     }
 }
 #endif
+
+#if !os(watchOS)
+/// HLS streams: an audio mix tap receives nothing, so on OS 27 and later the decoded audio is read from an
+/// `AVPlayerItemSampleBufferOutput` (HLS only) attached to the playing item. No restart is needed.
+@available(iOS 27.0, macOS 27.0, tvOS 27.0, *)
+final class HLSAudioReader: @unchecked Sendable {
+    private let output: AVPlayerItemSampleBufferOutput
+    private var task: Task<Void, Never>?
+
+    init?(item: AVPlayerItem, handler: @escaping AudioTapHandler) {
+        var asbd = AudioStreamBasicDescription(mSampleRate: 44_100, mFormatID: kAudioFormatLinearPCM,
+                                               mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked,
+                                               mBytesPerPacket: 4, mFramesPerPacket: 1, mBytesPerFrame: 4,
+                                               mChannelsPerFrame: 1, mBitsPerChannel: 32, mReserved: 0)
+        var description: CMAudioFormatDescription?
+        guard CMAudioFormatDescriptionCreate(allocator: kCFAllocatorDefault, asbd: &asbd, layoutSize: 0, layout: nil,
+                                             magicCookieSize: 0, magicCookie: nil, extensions: nil,
+                                             formatDescriptionOut: &description) == noErr, let description else { return nil }
+        let configuration = AVPlayerItemSampleBufferOutputAudioConfiguration()
+        configuration.requestedAudioFormat = description
+        output = AVPlayerItemSampleBufferOutput(configuration: configuration)
+        item.add(output)
+        let output = self.output
+        task = Task.detached(priority: .utility) {
+            while !Task.isCancelled {
+                guard let next = await output.nextSampleBuffer() else {
+                    try? await Task.sleep(for: .milliseconds(200))
+                    continue
+                }
+                next.sampleBuffer.withUnsafeSampleBuffer { sampleBuffer in
+                    if let pcm = Self.pcmBuffer(from: sampleBuffer) { handler(pcm) }
+                }
+            }
+        }
+    }
+
+    func stop(item: AVPlayerItem?) {
+        task?.cancel()
+        item?.remove(output)
+    }
+
+    static func pcmBuffer(from sampleBuffer: CMSampleBuffer) -> AVAudioPCMBuffer? {
+        let frames = CMSampleBufferGetNumSamples(sampleBuffer)
+        guard frames > 0, let description = CMSampleBufferGetFormatDescription(sampleBuffer),
+              let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(description) else { return nil }
+        var streamDescription = asbd.pointee
+        guard let format = AVAudioFormat(streamDescription: &streamDescription),
+              let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames)) else { return nil }
+        buffer.frameLength = AVAudioFrameCount(frames)
+        guard CMSampleBufferCopyPCMDataIntoAudioBufferList(sampleBuffer, at: 0, frameCount: Int32(frames),
+                                                           into: buffer.mutableAudioBufferList) == noErr else { return nil }
+        return buffer
+    }
+}
+#endif

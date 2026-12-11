@@ -107,9 +107,41 @@ public final class RadioPlayer {
         if let item = player.currentItem { applyAudioTap(to: item, generation: generation) }
     }
 
+    /// The HLS reader (`HLSAudioReader` on OS 27 and later) for the current item, if captions are reading HLS audio.
+    private var hlsReader: AnyObject?
+
+    private func stopHLSReader() {
+        #if !os(watchOS)
+        if #available(iOS 27.0, macOS 27.0, tvOS 27.0, *), let reader = hlsReader as? HLSAudioReader {
+            reader.stop(item: player.currentItem)
+        }
+        #endif
+        hlsReader = nil
+    }
+
+    private static func isHLS(_ item: AVPlayerItem) -> Bool {
+        guard let url = (item.asset as? AVURLAsset)?.url else { return false }
+        let text = url.absoluteString.lowercased()
+        return url.pathExtension.lowercased() == "m3u8" || text.contains(".m3u8") || text.contains("format=m3u8")
+    }
+
     private func applyAudioTap(to item: AVPlayerItem, generation gen: Int) {
         guard let handler = audioTap else {
             item.audioMix = nil
+            stopHLSReader()
+            isAudioTapAvailable = false
+            return
+        }
+        // HLS: an audio-mix tap gets no audio. Read the decoded audio from a sample-buffer output instead (OS 27+).
+        if Self.isHLS(item) {
+            guard hlsReader == nil else { return }
+            #if !os(watchOS)
+            if #available(iOS 27.0, macOS 27.0, tvOS 27.0, *), let reader = HLSAudioReader(item: item, handler: handler) {
+                hlsReader = reader
+                isAudioTapAvailable = true
+                return
+            }
+            #endif
             isAudioTapAvailable = false
             return
         }
@@ -328,6 +360,7 @@ public final class RadioPlayer {
         metadataRelay = relay
 
         observeItem(item, generation: gen)
+        stopHLSReader()
         isAudioTapAvailable = audioMix != nil
         if audioTap != nil, audioMix == nil { applyAudioTap(to: item, generation: gen) }
         player.replaceCurrentItem(with: item)

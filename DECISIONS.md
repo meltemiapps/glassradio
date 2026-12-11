@@ -23,9 +23,10 @@ Newest last. Each entry: what, why.
    receives the town, region and country names only.
 7. **Live captions are opt-in, per listen (1.1).** An `MTAudioProcessingTap` copies the decoded stream to SpeechAnalyzer
    only while the listener has captions on, so it costs no battery otherwise. A tap added to a stream that is already
-   playing receives nothing, so turning captions on restarts the stream once with the tap in place. HLS items expose no
-   tappable track (`AVPlayerItemSampleBufferOutput` is HLS-only but needs OS 27); those stations say they can't be
-   captioned. Publisher transcripts (Podcasting 2.0 `podcast:transcript`) remain the source for recorded shows.
+   playing receives nothing, so turning captions on restarts the stream once with the tap in place. An audio-mix tap on an HLS
+   item receives nothing, so HLS stations (BBC News and many public broadcasters) are read through
+   `AVPlayerItemSampleBufferOutput` (HLS-only, OS 27+) attached to the playing item, with no restart. On OS 26 those
+   stations say they can't be captioned; so does any station from which no audio arrives within 8 seconds of playing. Publisher transcripts (Podcasting 2.0 `podcast:transcript`) remain the source for recorded shows.
 8. **Layout: tabs on iPhone, two-column split on iPad and Mac.** Discover, Favourites, Schedule and Search are tabs on iPhone
    (search as the system search tab, the mini player as the tab bar accessory). iPad and Mac use a sidebar with the same
    sections plus Browse shortcuts and categories, and a glass playback bar along the bottom. A three-column split was tried in
