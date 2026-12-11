@@ -94,7 +94,7 @@ struct TVRootView: View {
                 stack(.search) { TVSearchView() }
             }
         }
-        .background(SkinBackground().ignoresSafeArea())
+        .background(TVBackground().ignoresSafeArea())
         // The Siri Remote's Play/Pause button works on every screen.
         .onPlayPauseCommand { model.player.togglePlayPause() }
         .overlay(alignment: .bottom) { TVToast() }

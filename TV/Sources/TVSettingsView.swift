@@ -54,7 +54,7 @@ struct TVSettingsView: View {
         }
         .frame(maxWidth: 1100)
         .frame(maxWidth: .infinity)
-        .background(SkinBackground().ignoresSafeArea())
+        .background(TVBackground(dim: 0.45).ignoresSafeArea())
     }
 }
 

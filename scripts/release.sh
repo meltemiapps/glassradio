@@ -31,7 +31,7 @@ cat > build/ExportOptions.plist <<PLIST
 PLIST
 xcodegen generate --quiet
 platforms=("$@"); [[ $# -eq 0 ]] && platforms=(ios mac)
-echo "Glass Radio 1.0.0 ($BUILD)"
+echo "Glass Radio ($BUILD)"
 for p in $platforms; do
   scheme="Glass Radio"
   case $p in ios) dest='generic/platform=iOS'; name=iOS ;; mac) dest='generic/platform=macOS'; name=macOS ;;

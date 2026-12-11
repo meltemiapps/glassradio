@@ -15,7 +15,7 @@ struct TVNowPlayingView: View {
 
     var body: some View {
         ZStack {
-            SkinBackground(tint: model.player.station.map { placeholderColor(for: $0.name) }).ignoresSafeArea()
+            TVBackground(tint: model.player.station.map { placeholderColor(for: $0.name) }).ignoresSafeArea()
             if let station = model.player.station {
                 content(station)
             } else {

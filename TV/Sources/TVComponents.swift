@@ -208,7 +208,7 @@ struct TVScreen<Content: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollClipDisabled()
-        .background(SkinBackground().ignoresSafeArea())
+        .background(TVBackground().ignoresSafeArea())
     }
 }
 
@@ -235,5 +235,36 @@ struct TVLoadingShelf: View {
         }
         .padding(.vertical, 30)
         .accessibilityHidden(true)
+    }
+}
+
+/// The Apple TV backdrop: the flowing-glass wallpaper under a soft dark veil, so white text and glass tiles stay
+/// readable. Falls back to the plain skin background for the Light look and when Reduce Transparency is on.
+struct TVBackground: View {
+    @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    /// Optional colour that bleeds softly from the top (station artwork on Now Playing).
+    var tint: Color? = nil
+    /// Extra darkening for text-heavy screens such as Settings, where small grey text sits over the bright glass.
+    var dim: Double = 0
+
+    var body: some View {
+        if theme.skin == .aegean && !reduceTransparency {
+            ZStack {
+                Image("Wallpaper")
+                    .resizable()
+                    .scaledToFill()
+                    .accessibilityHidden(true)
+                LinearGradient(colors: [.black.opacity(0.35), .black.opacity(0.15), .black.opacity(0.45)],
+                               startPoint: .top, endPoint: .bottom)
+                if dim > 0 { Color.black.opacity(dim) }
+                if let tint {
+                    RadialGradient(colors: [tint.opacity(0.45), .clear],
+                                   center: UnitPoint(x: 0.2, y: 0), startRadius: 0, endRadius: 900)
+                }
+            }
+        } else {
+            SkinBackground(tint: tint)
+        }
     }
 }

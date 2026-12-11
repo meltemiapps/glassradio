@@ -2,6 +2,9 @@
 
 ## Next (unreleased)
 
+- **Apple TV: flowing-glass wallpaper.** The Apple TV app now sits on a blue liquid-glass wallpaper under a soft
+  dark veil (darker on Settings so small text stays readable). The Light look and Reduce Transparency keep the plain
+  background.
 - **Apple TV.** A tvOS app in the same App Store record (same bundle ID): Discover shelves, Browse by country, region or
   town, language and genre, Favourites and your categories, Search (keyboard, dictation or iPhone keyboard), a full-screen
   Now Playing with sleep timer, station pages with shows, people and contacts, and recorded shows with chapters,
