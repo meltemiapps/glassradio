@@ -1,7 +1,17 @@
 # Changelog
 
-## Next (unreleased)
+## 1.1.0 (unreleased)
 
+- **Live captions.** On iPhone, iPad and Mac, the captions button on Now Playing shows what is being said on air,
+  transcribed on the device (SpeechAnalyzer) in the station's language when supported (English, Greek, Spanish and
+  more), otherwise in yours. Nothing is sent anywhere; Apple downloads the speech model once. Works on Shoutcast and
+  Icecast streams; HLS streams say they can't be captioned. Turning captions on restarts the stream once.
+- **Apple Watch.** A watch app that works as a remote for the iPhone: what is playing, play and pause, previous and next
+  favourite, and a list of favourites to start. WatchConnectivity between your own devices only.
+- **CarPlay (waiting for Apple).** Favourites and Recently Played lists and the Now Playing screen. Cars show it once
+  Apple grants the CarPlay audio entitlement; the simulator build carries it for testing.
+- **Siri.** More ways to ask: "Play <station> on Glass Radio", "Listen to <station> on Glass Radio", "Put on <station>
+  in Glass Radio", in English, Greek and Spanish. Siri learns the names of your saved stations as you save them.
 - **Apple TV: flowing-glass wallpaper.** The Apple TV app now sits on a blue liquid-glass wallpaper under a soft
   dark veil (darker on Settings so small text stays readable). The Light look and Reduce Transparency keep the plain
   background.

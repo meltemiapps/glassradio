@@ -9,10 +9,10 @@ Things only you can do. Everything else is done or feature-flagged.
    `~/.appstoreconnect/private_keys/AuthKey_<KeyID>.p8`, then run `scripts/asc.py status` with
    `ASC_KEY_ID` and `ASC_ISSUER_ID` set.
 
-2. **CarPlay audio entitlement.** Request it at developer.apple.com/contact/carplay (Audio app). When granted, add
-   `com.apple.developer.carplay-audio` to `App/Support/GlassRadio-iOS.entitlements` and set
-   `GLASSRADIO_FLAGS = CARPLAY` in `Config/Base.xcconfig`. The CarPlay templates (favourites, recents, now playing)
-   are not built yet: without the entitlement they cannot be run or tested. `FeatureFlags.carPlay` is off.
+2. **CarPlay audio entitlement.** Request it at developer.apple.com/contact/carplay (Audio app); a ready-to-paste
+   request is in `release/CARPLAY_REQUEST.md`. When granted, add `com.apple.developer.carplay-audio` to
+   `App/Support/GlassRadio-iOS.entitlements` and regenerate the provisioning profile (Xcode does this automatically).
+   The CarPlay screens (favourites, recently played, now playing) are built since 1.1.
 
 3. **Mac UI tests: approve UI automation once.** Run `scripts/test.sh ui mac` while at the Mac and approve the
    "Enable UI Automation" prompt (password or Touch ID). Unattended runs time out at that step.

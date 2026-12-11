@@ -97,6 +97,43 @@ public final class RadioPlayer {
     /// stations (screenshots and UI tests); release builds never set it.
     public var streamURLOverride: (@Sendable (URL) -> URL)?
 
+    /// Receives the decoded audio while set (live captions). `nil` removes the tap.
+    public private(set) var audioTap: AudioTapHandler?
+    /// Whether the current stream can be tapped (false for HLS, or before the stream has loaded).
+    public private(set) var isAudioTapAvailable = false
+
+    public func setAudioTap(_ handler: AudioTapHandler?) {
+        audioTap = handler
+        if let item = player.currentItem { applyAudioTap(to: item, generation: generation) }
+    }
+
+    private func applyAudioTap(to item: AVPlayerItem, generation gen: Int) {
+        guard let handler = audioTap else {
+            item.audioMix = nil
+            isAudioTapAvailable = false
+            return
+        }
+        guard item.audioMix == nil else { return }
+        // A live stream's tracks appear only once it plays, and a tap added to a playing stream receives nothing.
+        // So wait for the audio track, then restart the same stream with the tap in place (a short rebuffer).
+        Task { @MainActor [weak self] in
+            for _ in 0..<40 {
+                guard let self, gen == self.generation, self.audioTap != nil, self.player.currentItem === item else { return }
+                if let track = item.tracks.compactMap(\.assetTrack).first(where: { $0.mediaType == .audio }) {
+                    guard let mix = AudioTap.audioMix(for: track, handler: handler) else { return }
+                    if (item.asset as? AVURLAsset)?.url.isFileURL == true {
+                        item.audioMix = mix
+                        self.isAudioTapAvailable = true
+                    } else {
+                        self.start(item.asset, audioMix: mix, generation: gen)
+                    }
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+        }
+    }
+
     // MARK: Private
 
     private let player = AVPlayer()
@@ -267,7 +304,12 @@ public final class RadioPlayer {
 
     private func load(_ url: URL, generation gen: Int) {
         let asset = AVURLAsset(url: url, options: [AVURLAssetHTTPUserAgentKey: "GlassRadio/1.0"])
+        start(asset, audioMix: nil, generation: gen)
+    }
+
+    private func start(_ asset: AVAsset, audioMix: AVAudioMix?, generation gen: Int) {
         let item = AVPlayerItem(asset: asset)
+        item.audioMix = audioMix
         item.preferredForwardBufferDuration = bufferSeconds
         if lowDataMode {
             item.preferredPeakBitRate = 64_000
@@ -286,6 +328,8 @@ public final class RadioPlayer {
         metadataRelay = relay
 
         observeItem(item, generation: gen)
+        isAudioTapAvailable = audioMix != nil
+        if audioTap != nil, audioMix == nil { applyAudioTap(to: item, generation: gen) }
         player.replaceCurrentItem(with: item)
         player.isMuted = isMuted
         player.play()

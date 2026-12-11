@@ -43,8 +43,8 @@ final class AppSettings {
 
 /// Features that are built but switched off in this release, with the reason in DECISIONS.md.
 enum FeatureFlags {
-    /// On-device live transcription of the stream (SpeechAnalyzer). Off: see DECISIONS.md.
-    static let liveTranscription = false
+    /// On-device live captions of the stream (SpeechAnalyzer), started by the listener from Now Playing.
+    static let liveTranscription = true
     /// CarPlay audio. Needs an entitlement Apple grants on request: see NEEDS_HUMAN.md.
     #if CARPLAY
     static let carPlay = true

@@ -21,9 +21,11 @@ Newest last. Each entry: what, why.
    27,602 places, 1 MB, CC BY 4.0, credited in About) and finds the nearest town on device. Location is requested only when
    the listener taps Near Me, at reduced accuracy (`NSLocationDefaultAccuracyReduced`), once, and not stored. The directory
    receives the town, region and country names only.
-7. **Live transcription is off.** SpeechAnalyzer on a live stream would need the audio tap path to run continuously, which
-   costs battery and is hard to test with real stations. The code path is behind `FeatureFlags.liveTranscription = false`;
-   publisher transcripts (Podcasting 2.0 `podcast:transcript`) are fully supported for recorded shows.
+7. **Live captions are opt-in, per listen (1.1).** An `MTAudioProcessingTap` copies the decoded stream to SpeechAnalyzer
+   only while the listener has captions on, so it costs no battery otherwise. A tap added to a stream that is already
+   playing receives nothing, so turning captions on restarts the stream once with the tap in place. HLS items expose no
+   tappable track (`AVPlayerItemSampleBufferOutput` is HLS-only but needs OS 27); those stations say they can't be
+   captioned. Publisher transcripts (Podcasting 2.0 `podcast:transcript`) remain the source for recorded shows.
 8. **Layout: tabs on iPhone, two-column split on iPad and Mac.** Discover, Favourites, Schedule and Search are tabs on iPhone
    (search as the system search tab, the mini player as the tab bar accessory). iPad and Mac use a sidebar with the same
    sections plus Browse shortcuts and categories, and a glass playback bar along the bottom. A three-column split was tried in
@@ -40,10 +42,12 @@ Newest last. Each entry: what, why.
 13. **Debug-only sample directory.** `-GRSampleData` swaps the network for 18 fictional stations and a bundled tone, so UI
     tests, screenshots and App Review demos never depend on third-party streams. It is compiled out of Release builds
     (`#if DEBUG`), and the tone is excluded from Release by `EXCLUDED_SOURCE_FILE_NAMES`.
-14. **CarPlay is off until Apple grants the entitlement.** CarPlay audio apps need `com.apple.developer.carplay-audio`, which Apple grants on request. Without it a CarPlay scene
-    cannot launch in the simulator or on a device, so it could not be tested here. `FeatureFlags.carPlay` stays off, the
-    `CARPLAY` compile flag is reserved, and the request is in NEEDS_HUMAN.md. Lock-screen, AirPlay and Siri controls
-    already cover in-car use through the phone's Now Playing.
+14. **CarPlay is built and waits for Apple's entitlement (1.1).** `CarPlaySceneDelegate` shows Favourites and Recently
+    Played as list tabs and pushes the system Now Playing template. The scene is declared in Info.plist; only the
+    simulator build is signed with `com.apple.developer.carplay-audio` (App/Support/GlassRadio-iOS-Simulator.entitlements).
+    Device builds leave it out until Apple grants it (NEEDS_HUMAN.md); then add the key to GlassRadio-iOS.entitlements.
+14b. **Apple Watch is a remote, not a player (1.1).** Streaming on the watch would need its own audio session, network
+    and battery budget for little gain; the watch controls the iPhone over WatchConnectivity instead.
 15. **Station logos load only over HTTPS.** App Transport Security allows plain HTTP for stream audio (`NSAllowsArbitraryLoadsInMedia`) but not images. Logo
     URLs are upgraded from http to https; when a site has no HTTPS the monogram shows instead. No ATS exceptions added.
 16. **Apple TV is its own target with its own screens, sharing everything else.** `GlassRadioTV` compiles the app's model

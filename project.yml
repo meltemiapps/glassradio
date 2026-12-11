@@ -6,6 +6,7 @@ options:
     iOS: "26.0"
     macOS: "26.0"
     tvOS: "26.0"
+    watchOS: "26.0"
   createIntermediateGroups: true
   developmentLanguage: en
 configFiles:
@@ -40,6 +41,11 @@ targets:
       - target: GlassRadioWidgets
         embed: true
         codeSign: true
+      # Apple Watch remote, shipped inside the iPhone app.
+      - target: GlassRadioWatch
+        embed: true
+        codeSign: true
+        destinationFilters: [iOS]
     settings:
       base:
         PRODUCT_NAME: $(APP_DISPLAY_NAME)
@@ -49,6 +55,9 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
         CODE_SIGN_ENTITLEMENTS[sdk=iphone*]: App/Support/GlassRadio-iOS.entitlements
+        # The simulator build carries the CarPlay audio entitlement so the CarPlay window can be tried; device builds
+        # wait for Apple to grant it (NEEDS_HUMAN.md).
+        CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]: App/Support/GlassRadio-iOS-Simulator.entitlements
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: App/Support/GlassRadio-macOS.entitlements
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphone*]: NO
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=macosx*]: YES
@@ -72,6 +81,12 @@ targets:
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            # CarPlay (iPhone only). Shown in cars once Apple grants the CarPlay audio entitlement.
+            CPTemplateApplicationSceneSessionRoleApplication:
+              - UISceneClassName: CPTemplateApplicationScene
+                UISceneConfigurationName: CarPlay
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).CarPlaySceneDelegate
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSSupportsLiveActivities: true
@@ -132,6 +147,39 @@ targets:
         GlassRadioAppGroup: $(APP_GROUP_ID)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  GlassRadioWatch:
+    # Apple Watch: a remote for the iPhone (what is playing, play and pause, favourites). WatchConnectivity only.
+    type: application
+    platform: watchOS
+    sources:
+      - path: Watch/Sources
+      - path: Watch/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: $(APP_DISPLAY_NAME)
+        PRODUCT_MODULE_NAME: GlassRadioWatch
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).watchkitapp
+        SDKROOT: watchos
+        SUPPORTED_PLATFORMS: watchos watchsimulator
+        TARGETED_DEVICE_FAMILY: "4"
+        WATCHOS_DEPLOYMENT_TARGET: "26.0"
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SKIP_INSTALL: YES
+    info:
+      path: Watch/Support/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, el, es-MX]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(APP_BUNDLE_ID)
+        ITSAppUsesNonExemptEncryption: false
   GlassRadioTV:
     # Apple TV. Same bundle ID as the iPhone, iPad and Mac app, so it joins the same App Store record (universal
     # purchase). Its own TV screens (focus, Siri Remote), sharing the model, services and packages with the app.

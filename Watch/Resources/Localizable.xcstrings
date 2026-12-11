@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Favourites" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Αγαπημένα" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Favoritos" } } } },
+    "Glass Radio" : { "shouldTranslate" : false },
+    "Next favourite" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Επόμενο αγαπημένο" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Siguiente favorita" } } } },
+    "Nothing playing" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Δεν παίζει τίποτα" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "No se está reproduciendo nada" } } } },
+    "Pause" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Παύση" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Pausa" } } } },
+    "Play" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Αναπαραγωγή" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Reproducir" } } } },
+    "Previous favourite" : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Προηγούμενο αγαπημένο" } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Favorita anterior" } } } },
+    "Save stations on your iPhone and they appear here." : { "localizations" : { "el" : { "stringUnit" : { "state" : "translated", "value" : "Αποθηκεύστε σταθμούς στο iPhone σας και θα εμφανιστούν εδώ." } }, "es-MX" : { "stringUnit" : { "state" : "translated", "value" : "Guarda estaciones en tu iPhone y aparecerán aquí." } } } }
+  },
+  "version" : "1.0"
+}

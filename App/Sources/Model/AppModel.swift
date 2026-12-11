@@ -29,6 +29,8 @@ final class AppModel {
     let library: LibraryStore
     #if !os(tvOS)
     let reminders: ReminderService
+    /// On-device live captions of the station playing (off until the listener turns them on).
+    let captions = LiveCaptions()
     #endif
     let isSampleMode: Bool
 
@@ -110,6 +112,7 @@ final class AppModel {
         library.onChange = { [weak self] in self?.libraryChanged() }
         #if os(iOS)
         liveActivity = LiveActivityController()
+        if !isSampleMode { WatchBridge.shared.start(model: self) }
         #endif
         #if !os(tvOS)
         reminders.onPlayRequest = { [weak self] id in self?.handle(.play(id)) }
@@ -142,6 +145,17 @@ final class AppModel {
             if let first { play(first); showNowPlaying = true }
         case "playing":
             if let first { play(first) }
+        #if !os(tvOS)
+        case "captions":
+            // Optional `-GRStationID <uuid>` plays a real directory station instead of the first favourite.
+            Task {
+                var target = first
+                if let id = UserDefaults.standard.string(forKey: "GRStationID") { target = await station(id: id) ?? first }
+                guard let target else { return }
+                play(target); showNowPlaying = true
+                if !ProcessInfo.processInfo.arguments.contains("-GRNoCaptions") { captions.start(player: player, station: target) }
+            }
+        #endif
         case "station":
             if let first { stationToOpen = first }
         default: break
@@ -185,6 +199,10 @@ final class AppModel {
         player.bufferSeconds = settings.bufferSeconds
         player.lowDataMode = settings.lowDataMode
         player.play(playable(station))
+        #if !os(tvOS)
+        // Captions follow the station: restart them in the new station's language.
+        if captions.isOn { captions.start(player: player, station: station) }
+        #endif
         library.recordPlay(station)
         playFeedback += 1
         if settings.countClicks, !isSampleMode {
@@ -210,15 +228,22 @@ final class AppModel {
     private func playerChanged() {
         #if !os(tvOS)
         WidgetBridge.update(model: self)
+        if captions.isOn, player.station == nil || player.state == .idle { captions.stop() }
         #endif
         #if os(iOS)
         liveActivity?.update(model: self)
+        WatchBridge.shared.update()
         #endif
     }
 
     private func libraryChanged() {
         #if !os(tvOS)
         WidgetBridge.update(model: self)
+        // Teach Siri the names of saved stations, so "Play Kyma on Glass Radio" works without a follow-up question.
+        GlassRadioShortcuts.updateAppShortcutParameters()
+        #endif
+        #if os(iOS)
+        WatchBridge.shared.update()
         #endif
     }
 

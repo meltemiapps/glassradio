@@ -48,6 +48,70 @@
           }
         }
       }
+    },
+    "Play ${station} on ${applicationName}": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βάλε ${station} στο ${applicationName}"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon ${station} en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Listen to ${station} in ${applicationName}": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άκουσε ${station} στο ${applicationName}"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar ${station} en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Listen to ${station} on ${applicationName}": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Θέλω να ακούσω ${station} στο ${applicationName}"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiero escuchar ${station} en ${applicationName}"
+          }
+        }
+      }
+    },
+    "Put on ${station} in ${applicationName}": {
+      "localizations": {
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παίξε ${station} στο ${applicationName}"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca ${station} en ${applicationName}"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -305,7 +305,14 @@ struct NowPlayingView: View {
                     AddToCategoryButton(station: current).controlGlass(in: Circle())
                 }
                 SleepTimerMenu().controlGlass(in: Circle())
+                if FeatureFlags.liveTranscription {
+                    CaptionsButton().controlGlass(in: Circle())
+                }
                 AirPlayButton().frame(width: 44, height: 44).controlGlass(in: Circle())
+            }
+
+            if model.captions.isOn {
+                LiveCaptionsPanel().padding(.horizontal)
             }
 
             if model.player.trackHistory.count > 1 {
@@ -427,4 +434,68 @@ struct MenuBarContent: View {
     let model = AppModel(inMemory: true)
     model.play(Station(id: "p", name: "Kyma 98.4", streamURL: URL(string: "https://example.com/s")!, state: "Attica"))
     return NowPlayingView().environment(model).skinned(.aegean)
+}
+
+/// Turns live captions on or off for the station playing.
+struct CaptionsButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Button {
+            model.captions.toggle(player: model.player, station: model.currentStation)
+        } label: {
+            Image(systemName: model.captions.isOn ? "captions.bubble.fill" : "captions.bubble")
+                .font(.title3).frame(width: 44, height: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(model.captions.isOn ? "Turn off live captions" : "Turn on live captions"))
+        .accessibilityIdentifier("nowplaying-captions")
+    }
+}
+
+/// What is being said on air, transcribed on this device.
+struct LiveCaptionsPanel: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        let captions = model.captions
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label("Live captions", systemImage: "captions.bubble").font(.headline)
+                Spacer()
+                Text("On this device").font(.caption).foregroundStyle(theme.secondaryText)
+            }
+            switch captions.status {
+            case .preparing:
+                HStack(spacing: 8) { ProgressView(); Text("Getting ready…").foregroundStyle(theme.secondaryText) }
+            case .unavailable(let reason):
+                Text(reason).foregroundStyle(theme.secondaryText)
+            case .listening, .off:
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 6) {
+                            if captions.lines.isEmpty && captions.partial.isEmpty {
+                                Text("Listening for speech…").foregroundStyle(theme.secondaryText)
+                            }
+                            ForEach(Array(captions.lines.enumerated()), id: \.offset) { _, line in
+                                Text(line)
+                            }
+                            if !captions.partial.isEmpty {
+                                Text(captions.partial).foregroundStyle(theme.secondaryText)
+                            }
+                            Color.clear.frame(height: 1).id("end")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .frame(maxHeight: 180)
+                    .onChange(of: captions.lines.count + captions.partial.count) { proxy.scrollTo("end", anchor: .bottom) }
+                }
+                .accessibilityIdentifier("captions-text")
+            }
+        }
+        .font(.body)
+        .padding()
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 22))
+    }
 }

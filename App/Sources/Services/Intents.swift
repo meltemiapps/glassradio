@@ -114,7 +114,10 @@ struct GlassRadioShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: PlayStationIntent(), phrases: [
             "Play \(\.$station) in \(.applicationName)",
-            "Listen to \(\.$station) in \(.applicationName)"
+            "Play \(\.$station) on \(.applicationName)",
+            "Listen to \(\.$station) in \(.applicationName)",
+            "Listen to \(\.$station) on \(.applicationName)",
+            "Put on \(\.$station) in \(.applicationName)"
         ], shortTitle: "Play Station", systemImageName: "dot.radiowaves.left.and.right")
         AppShortcut(intent: PausePlaybackIntent(), phrases: ["Pause \(.applicationName)"],
                     shortTitle: "Pause", systemImageName: "pause.fill")
