@@ -92,9 +92,11 @@ public enum RadioBrowserError: Error, Equatable, Sendable {
 /// when the network is down. Requests carry only a generic `GlassRadio/<version>` User-Agent.
 public actor RadioBrowserClient {
     public static let discoveryURL = URL(string: "https://all.api.radio-browser.info/json/servers")
-    /// Used only when the server list itself cannot be fetched.
-    public static let fallbackServers = ["de1.api.radio-browser.info", "nl1.api.radio-browser.info",
-                                         "at1.api.radio-browser.info", "fi1.api.radio-browser.info"]
+    /// Known mirrors, tried after the published list: that list sometimes names a single server, and when that one
+    /// is down every search fails although other mirrors are up.
+    public static let fallbackServers = ["de1.api.radio-browser.info", "de2.api.radio-browser.info",
+                                         "fi1.api.radio-browser.info", "nl1.api.radio-browser.info",
+                                         "at1.api.radio-browser.info"]
 
     private let transport: any HTTPTransport
     private let userAgent: String
@@ -243,7 +245,8 @@ public actor RadioBrowserClient {
                 names = list.map(\.name).filter { $0.contains(".") && seen.insert($0).inserted }
             }
         }
-        servers = shuffle(names.isEmpty ? Self.fallbackServers : names)
+        var seen = Set(names)
+        servers = shuffle(names) + shuffle(Self.fallbackServers.filter { seen.insert($0).inserted })
         current = 0
     }
 
