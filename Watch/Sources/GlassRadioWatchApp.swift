@@ -10,7 +10,15 @@ struct GlassRadioWatchApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack {
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-sampleFavourites") {
+                    FavouritesScreen()
+                } else {
+                    NowPlayingScreen()
+                }
+                #else
                 NowPlayingScreen()
+                #endif
             }
             .environment(remote)
             .task { remote.activate() }
@@ -34,6 +42,15 @@ final class PhoneRemote: NSObject {
     var isReachable = false
 
     func activate() {
+        #if DEBUG
+        // App Store screenshots: `-sampleStations` shows invented stations without an iPhone.
+        if ProcessInfo.processInfo.arguments.contains("-sampleStations") {
+            let names = ["Kyma 98.4", "Onda Azul", "Harbour Jazz", "Aegean Jazz Café", "Thames Talk"]
+            favourites = names.map { FavouriteStation(id: $0, name: $0) }
+            station = names[0]; stationID = names[0]; isPlaying = true; isReachable = true
+            return
+        }
+        #endif
         guard WCSession.isSupported() else { return }
         WCSession.default.delegate = self
         WCSession.default.activate()
