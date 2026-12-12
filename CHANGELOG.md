@@ -11,8 +11,7 @@
   the newer speech model has no Greek yet; a menu on the captions panel picks the language when a station's is wrong.
 - **Apple Watch.** A watch app that works as a remote for the iPhone: what is playing, play and pause, previous and next
   favourite, and a list of favourites to start. WatchConnectivity between your own devices only.
-- **CarPlay (waiting for Apple).** Favourites and Recently Played lists and the Now Playing screen. Cars show it once
-  Apple grants the CarPlay audio entitlement; the simulator build carries it for testing.
+- **CarPlay.** Favourites and Recently Played lists and the Now Playing screen in the car.
 - **Siri.** More ways to ask: "Play <station> on Glass Radio", "Listen to <station> on Glass Radio", "Put on <station>
   in Glass Radio", in English, Greek and Spanish. Siri learns the names of your saved stations as you save them.
 - **Apple TV: flowing-glass wallpaper.** The Apple TV app now sits on a blue liquid-glass wallpaper under a soft

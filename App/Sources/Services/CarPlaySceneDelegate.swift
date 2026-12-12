@@ -5,9 +5,7 @@ import RadioBrowserKit
 
 /// CarPlay: Favourites and Recently Played as lists, and the system Now Playing screen.
 ///
-/// CarPlay only shows the app once Apple grants the `com.apple.developer.carplay-audio` entitlement (NEEDS_HUMAN.md).
-/// Until then this scene is declared but never connected on a real car; the Debug simulator build carries the
-/// entitlement so the templates can be tried in the CarPlay simulator window.
+/// Needs the `com.apple.developer.carplay-audio` entitlement, which Apple granted to the app in December 2026.
 @MainActor
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     private var interfaceController: CPInterfaceController?

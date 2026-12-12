@@ -44,13 +44,11 @@ Newest last. Each entry: what, why.
 13. **Debug-only sample directory.** `-GRSampleData` swaps the network for 18 fictional stations and a bundled tone, so UI
     tests, screenshots and App Review demos never depend on third-party streams. It is compiled out of Release builds
     (`#if DEBUG`), and the tone is excluded from Release by `EXCLUDED_SOURCE_FILE_NAMES`.
-14. **CarPlay is built and waits for Apple's entitlement (1.1).** `CarPlaySceneDelegate` shows Favourites and Recently
-    Played as list tabs and pushes the system Now Playing template. The scene is declared in Info.plist; only the
-    simulator build is signed with `com.apple.developer.carplay-audio` (App/Support/GlassRadio-iOS-Simulator.entitlements).
-    Device builds leave it out until Apple grants it (NEEDS_HUMAN.md); then add the key to GlassRadio-iOS.entitlements.
-    Checked 11 Dec 2026: Apple has not granted `com.apple.developer.carplay-audio` to the app ID, so a signed build with
-    it fails ("not found and could not be included in profile"). Device Hub (Xcode 27) has no CarPlay for simulators
-    and the iOS 27.2 simulator's car screen stays black, so the lists are covered by `AppTests/CarPlayTests.swift`.
+14. **CarPlay (1.1).** `CarPlaySceneDelegate` shows Favourites and Recently Played as list tabs and pushes the system Now
+    Playing template. Apple granted the CarPlay Audio capability on 11 Dec 2026; it is enabled on the app ID and
+    `com.apple.developer.carplay-audio` is in the iOS entitlements. Device Hub (Xcode 27) has no CarPlay for simulators
+    and the iOS 27.2 simulator's car screen stays black, so the lists are covered by `AppTests/CarPlayTests.swift` and
+    the look is checked on a real car.
 14b. **Apple Watch is a remote, not a player (1.1).** Streaming on the watch would need its own audio session, network
     and battery budget for little gain; the watch controls the iPhone over WatchConnectivity instead.
 15. **Station logos load only over HTTPS.** App Transport Security allows plain HTTP for stream audio (`NSAllowsArbitraryLoadsInMedia`) but not images. Logo

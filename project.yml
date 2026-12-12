@@ -82,7 +82,7 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
           UISceneConfigurations:
-            # CarPlay (iPhone only). Shown in cars once Apple grants the CarPlay audio entitlement.
+            # CarPlay (iPhone only). Uses the CarPlay audio entitlement.
             CPTemplateApplicationSceneSessionRoleApplication:
               - UISceneClassName: CPTemplateApplicationScene
                 UISceneConfigurationName: CarPlay
