@@ -55,8 +55,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: $(APP_DISPLAY_NAME)
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
         CODE_SIGN_ENTITLEMENTS[sdk=iphone*]: App/Support/GlassRadio-iOS.entitlements
-        # The simulator build carries the CarPlay audio entitlement so the CarPlay window can be tried; device builds
-        # wait for Apple to grant it (NEEDS_HUMAN.md).
+        # Same entitlements as the device build, CarPlay audio included.
         CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]: App/Support/GlassRadio-iOS-Simulator.entitlements
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: App/Support/GlassRadio-macOS.entitlements
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphone*]: NO
