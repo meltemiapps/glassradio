@@ -20,10 +20,10 @@ Available in English (U.K.), Greek and Spanish (Mexico).
 
 ## Status
 
-- **iPhone and iPad:** 1.0.0 (build 202612090345) approved by App Review and released on 9 December 2026.
-  [Glass Radio on the App Store](https://apps.apple.com/app/glass-radio/id6844295223).
-- **Mac:** 1.0.0 (build 202612090345) submitted on 9 December 2026, waiting for review.
-- **Apple TV:** in development for the next version (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
+- **iPhone and iPad:** 1.1.1, on the [App Store](https://apps.apple.com/app/glass-radio/id6844295223).
+- **Apple TV:** 1.1.1, on the App Store (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
+- **Mac:** 1.1.0, on the App Store. 1.1.1 is waiting for App Review.
+- **Android:** coming soon to Google Play.
 
 ## Build
 
