@@ -23,6 +23,8 @@ Available in English (U.K.), Greek and Spanish (Mexico).
 - **iPhone and iPad:** 1.1.1, on the [App Store](https://apps.apple.com/app/glass-radio/id6844295223).
 - **Apple TV:** 1.1.1, on the App Store (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
 - **Mac:** 1.1.0, on the App Store. 1.1.1 is waiting for App Review.
+- **Apple Watch:** comes with the iPhone app.
+- **Web:** listen in your browser at [glassradio.online](https://glassradio.online).
 - **Android:** coming soon to Google Play.
 
 ## Build
