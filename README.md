@@ -25,7 +25,7 @@ Available in English (U.K.), Greek and Spanish (Mexico).
 - **Mac:** 1.1.0, on the App Store. 1.1.1 is waiting for App Review.
 - **Apple Watch:** comes with the iPhone app.
 - **Web:** listen in your browser at [glassradio.online](https://glassradio.online).
-- **Android:** coming soon to Google Play.
+- **Android:** on [Google Play](https://play.google.com/store/apps/details?id=com.meltemiapps.glassradio).
 
 ## Build
 
