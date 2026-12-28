@@ -1,5 +1,9 @@
 # Glass Radio
 
+<a href="https://apps.apple.com/app/id6844295223"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="40"></a>
+
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=com.meltemiapps.glassradio)**
+
 Internet radio for iPhone, iPad, Mac and Apple TV. Find any of the 50,000 stations in the community
 [Radio Browser](https://www.radio-browser.info) directory, save the ones you love, see what's on, and wake up to them.
 
@@ -20,9 +24,9 @@ Available in English (U.K.), Greek and Spanish (Mexico).
 
 ## Status
 
-- **iPhone and iPad:** 1.1.1, on the [App Store](https://apps.apple.com/app/glass-radio/id6844295223).
-- **Apple TV:** 1.1.1, on the App Store (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
-- **Mac:** 1.1.0, on the App Store. 1.1.1 is waiting for App Review.
+- **iPhone and iPad:** 1.1.2, on the [App Store](https://apps.apple.com/app/glass-radio/id6844295223).
+- **Apple TV:** 1.1.2, on the App Store (target `GlassRadioTV`, scheme "Glass Radio TV", sources in `TV/`).
+- **Mac:** on the App Store. 1.1.2 is waiting for App Review.
 - **Apple Watch:** comes with the iPhone app.
 - **Web:** listen in your browser at [glassradio.online](https://glassradio.online).
 - **Android:** on [Google Play](https://play.google.com/store/apps/details?id=com.meltemiapps.glassradio).
