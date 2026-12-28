@@ -2,7 +2,7 @@
 
 <a href="https://apps.apple.com/app/id6844295223"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="40"></a>
 
-**[Get it on Google Play](https://play.google.com/store/apps/details?id=com.meltemiapps.glassradio)**
+<a href="https://play.google.com/store/apps/details?id=com.meltemiapps.glassradio"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
 Internet radio for iPhone, iPad, Mac and Apple TV. Find any of the 50,000 stations in the community
 [Radio Browser](https://www.radio-browser.info) directory, save the ones you love, see what's on, and wake up to them.
